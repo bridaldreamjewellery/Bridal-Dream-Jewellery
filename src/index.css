@@ -1,111 +1,257 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   INDEX.CSS for the Bridal Dream website
+
+   Palette: deep claret and champagne gold (dark, default)
+            ivory, wine and antique gold (light)
+
+   CONTENTS
+     1. Dark-mode switch
+     2. Fonts
+     3. Theme variables: LIGHT
+     4. Theme variables: DARK
+     5. Tailwind mapping + animations
+     6. Base styles (page can never scroll)
+     7. Coming soon helpers
+   ========================================================================== */
+
+/* ---------- 1. Dark mode works with <html class="dark"> or <html data-theme="dark"> ---------- */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- 2. Fonts ----------
+   Cormorant Garamond is loaded from Google Fonts in index.html.
+   Inter stays self-hosted in public/fonts. */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-VariableFont_opsz\,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 3. LIGHT: ivory, wine, antique gold ---------- */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  color-scheme: light;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --bg: #fbf6ef;
+  --surface: #f4ece1;
+  --surface-alt: #eaddd0;
+  --border: #dccabb;
+  --text: #2a0f16;
+  --text-muted: #6e5359;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --accent: #7a1b34;
+  --accent-hover: #5e1226;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  --on-accent: #ffffff;
+  --link: var(--accent);
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  --thread: #b0842f; /* decorative gold: frame, gem, dividers */
+
+  /* Gilded headline gradient */
+  --gold-a: #7a1b34;
+  --gold-b: #b0842f;
+  --gold-c: #9c2a46;
+
+  --success: #2f7d4f;
+  --warning: #a8661a;
+  --error: #c0392b;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --card-shadow: rgba(0, 0, 0, 0.08);
+  --overlay: rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- 4. DARK (default): deep claret, champagne gold ---------- */
+:root[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --bg: #1a0b10;
+  --surface: #240f17;
+  --surface-alt: #2f1620;
+  --border: #4a2a33;
+  --text: #f6ede4;
+  --text-muted: #b9a3a3;
+
+  --accent: #e2c88f;
+  --accent-hover: #f0dcaa;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --on-accent: #1a0b10;
+  --link: var(--accent);
+
+  --thread: #c4a266;
+
+  --gold-a: #c4a266;
+  --gold-b: #f6e6b8;
+  --gold-c: #dcbf85;
+
+  --success: #5fb882;
+  --warning: #e0a458;
+  --error: #e0674f;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --card-shadow: rgba(0, 0, 0, 0.5);
+  --overlay: rgba(0, 0, 0, 0.65);
+}
+
+/* ---------- 5. Tailwind mapping + animations ---------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-link: var(--link);
+  --color-thread: var(--thread);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-overlay: var(--overlay);
+  --shadow-soft: var(--shadow);
+}
+
+@theme {
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-heading: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* One orchestrated entrance: gem draws, headline unveils, the rest fades in */
+  --animate-draw: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+  --animate-unveil: unveil 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
+  --animate-fade: fade-in 1.4s ease 1.9s both;
+  --animate-shimmer: shimmer 10s linear 2.5s infinite;
+
+  @keyframes draw {
+    from { stroke-dashoffset: 1; opacity: 0.4; }
+    to { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes unveil {
+    from { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+    to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer {
+    from { background-position: 0% 0; }
+    to { background-position: 200% 0; }
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+/* ---------- 6. Base styles ----------
+   The page is one fixed screen. It cannot scroll, bounce or pull to refresh. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body,
+  #root {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  a {
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  margin: 0;
+/* ---------- 7. Coming soon helpers ---------- */
+
+/* Soft candle-light glow behind the headline */
+.bd-glow {
+  background:
+    radial-gradient(
+      55% 40% at 50% 44%,
+      color-mix(in srgb, var(--thread) 16%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      90% 60% at 50% 110%,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      transparent 70%
+    );
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* Gilded text: a slow band of light passes across the letters */
+.gold-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--gold-a) 0%,
+    var(--gold-b) 25%,
+    var(--gold-a) 50%,
+    var(--gold-c) 75%,
+    var(--gold-a) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* Gem outline is drawn with a stroke animation (paths use pathLength="1") */
+.gem path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+/* Landscape phones and very short windows: keep everything on one screen */
+@media (max-height: 560px) {
+  .short-hide-gem {
+    display: none;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+@media (max-height: 500px) {
+  .short-hide {
+    display: none;
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
