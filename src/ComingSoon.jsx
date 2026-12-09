@@ -19,6 +19,11 @@ const message = encodeURIComponent(
   "Hello Bridal Dream, I would like to know about your jewellery."
 );
 
+// Loader timing (milliseconds)
+const LOADER_MIN = 2700; // loader stays at least this long so the gem finishes drawing
+const LOADER_MAX = 4500; // never wait longer than this for fonts
+const CURTAIN_MS = 1300; // time the curtains take to open
+
 function getInitialTheme() {
   try {
     const saved = localStorage.getItem("theme");
@@ -27,6 +32,10 @@ function getInitialTheme() {
     /* storage blocked, fall through */
   }
   return "dark"; // luxury look is dark first
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 
 function WhatsAppIcon({ className = "size-6" }) {
@@ -54,8 +63,8 @@ function MoonIcon() {
   );
 }
 
-/* A brilliant-cut diamond, drawn line by line on load */
-function Gem() {
+/* A brilliant-cut diamond, drawn line by line */
+function Gem({ className = "", style }) {
   return (
     <svg
       viewBox="0 0 48 40"
@@ -64,8 +73,8 @@ function Gem() {
       strokeWidth="1"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="gem short-hide-gem animate-draw text-thread"
-      style={{ width: "clamp(1.75rem, 5.2vh, 2.9rem)" }}
+      className={`gem text-thread ${className}`}
+      style={style}
       aria-hidden="true"
     >
       <path pathLength="1" d="M12 2H36L46 14L24 38L2 14Z" />
@@ -76,8 +85,73 @@ function Gem() {
   );
 }
 
+/* ---------------------------------------------------------------------------
+   LOADER
+   1. A gold diamond draws itself on a claret screen
+   2. "Bridal Dream" opens up letter by letter spacing
+   3. A hairline fills underneath
+   4. The loader fades, then the screen parts like curtains (top up, bottom down)
+   --------------------------------------------------------------------------- */
+function Loader({ leaving }) {
+  return (
+    <div
+      className={`fixed inset-0 z-50 ${leaving ? "pointer-events-none" : ""}`}
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Bridal Dream"
+    >
+      {/* the two curtain halves */}
+      <div
+        className="absolute inset-x-0 top-0 h-1/2 bg-bg transition-transform ease-[cubic-bezier(0.76,0,0.24,1)]"
+        style={{
+          transitionDuration: `${CURTAIN_MS}ms`,
+          transitionDelay: leaving ? "350ms" : "0ms",
+          transform: leaving ? "translateY(-100%)" : "translateY(0)",
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-bg transition-transform ease-[cubic-bezier(0.76,0,0.24,1)]"
+        style={{
+          transitionDuration: `${CURTAIN_MS}ms`,
+          transitionDelay: leaving ? "350ms" : "0ms",
+          transform: leaving ? "translateY(100%)" : "translateY(0)",
+        }}
+      />
+
+      {/* gold seam where the curtains meet */}
+      <div
+        className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-thread/60 transition-opacity duration-500"
+        style={{ opacity: leaving ? 0 : 1 }}
+        aria-hidden="true"
+      />
+
+      {/* loader content, fades out before the curtains move */}
+      <div
+        className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500"
+        style={{ opacity: leaving ? 0 : 1 }}
+      >
+        <Gem
+          className="animate-draw"
+          style={{ width: "clamp(3.5rem, 9vh, 5rem)" }}
+        />
+
+        <p className="mt-6 animate-name pl-[0.24em] font-heading text-[clamp(1.5rem,6vw,2.25rem)] font-light">
+          Bridal Dream
+        </p>
+
+        <div className="mt-6 h-px w-[clamp(8rem,40vw,13rem)] overflow-hidden bg-thread/20">
+          <div className="h-full origin-left animate-progress bg-thread" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ComingSoon() {
   const [theme, setTheme] = useState(getInitialTheme);
+
+  // "loading" -> "leaving" (curtains open, page animates in) -> "done" (loader removed)
+  const [stage, setStage] = useState("loading");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -88,7 +162,42 @@ export default function ComingSoon() {
     }
   }, [theme]);
 
+  // Run the loader: wait for the minimum time AND the fonts (but never too long)
+  useEffect(() => {
+    const reduced = prefersReducedMotion();
+    const minWait = reduced ? 300 : LOADER_MIN;
+    const timers = [];
+    let cancelled = false;
+
+    const wait = (ms) => new Promise((r) => timers.push(setTimeout(r, ms)));
+
+    const fontsReady = Promise.race([
+      Promise.all([
+        document.fonts?.load('600 1em "Barlow Condensed"'),
+        document.fonts?.load('300 1em "Cormorant Garamond"'),
+        document.fonts?.load('400 1em "Inter"'),
+      ]).catch(() => {}),
+      wait(LOADER_MAX),
+    ]);
+
+    Promise.all([wait(minWait), fontsReady]).then(() => {
+      if (cancelled) return;
+      setStage("leaving");
+      timers.push(
+        setTimeout(() => !cancelled && setStage("done"), reduced ? 50 : CURTAIN_MS + 450)
+      );
+    });
+
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+    };
+  }, []);
+
   const isDark = theme === "dark";
+  const show = stage !== "loading"; // page animations start as the curtains open
+
+  const headlineSize = "clamp(4rem, min(27vw, 19vh), 14rem)";
 
   return (
     // Fixed to the screen: nothing here can scroll. Short screens
@@ -102,7 +211,11 @@ export default function ComingSoon() {
       <div className="pointer-events-none absolute inset-[18px] border border-thread/15 sm:inset-[28px]" aria-hidden="true" />
 
       {/* brand + theme toggle */}
-      <header className="relative grid animate-fade grid-cols-[2.75rem_1fr_2.75rem] items-center">
+      <header
+        className={`relative grid grid-cols-[2.75rem_1fr_2.75rem] items-center ${
+          show ? "animate-fade" : "opacity-0"
+        }`}
+      >
         <span aria-hidden="true" />
         <div className="text-center">
           <p className="font-heading text-2xl font-medium leading-none tracking-wide sm:text-3xl">
@@ -124,31 +237,46 @@ export default function ComingSoon() {
 
       {/* centrepiece */}
       <section className="relative flex min-h-0 flex-col items-center justify-center text-center">
-        <Gem />
+        <Gem
+          className={`short-hide-gem ${show ? "animate-draw" : "opacity-0"}`}
+          style={{ width: "clamp(1.75rem, 5.2vh, 2.9rem)" }}
+        />
 
-        <h1 className="mt-[clamp(0.5rem,2.2vh,1.5rem)] animate-unveil font-display font-light italic">
+        <h1
+          className={`mt-[clamp(0.5rem,2.2vh,1.5rem)] font-display font-semibold uppercase ${
+            show ? "animate-unveil" : "opacity-0"
+          }`}
+        >
           <span
-            className="gold-text block animate-shimmer px-[0.12em] pb-[0.1em] leading-[0.95]"
-            style={{ fontSize: "clamp(3.25rem, min(20vw, 17vh), 10rem)" }}
+            className="gold-text block animate-shimmer px-[0.1em] pb-[0.04em] leading-[0.9] tracking-[0.06em]"
+            style={{ fontSize: headlineSize }}
           >
             Coming
           </span>
           <span
-            className="gold-text block animate-shimmer px-[0.12em] pb-[0.1em] leading-[0.95]"
-            style={{ fontSize: "clamp(3.25rem, min(20vw, 17vh), 10rem)" }}
+            className="gold-text block animate-shimmer px-[0.1em] pb-[0.04em] leading-[0.9] tracking-[0.06em]"
+            style={{ fontSize: headlineSize }}
           >
-            soon
+            Soon
           </span>
         </h1>
 
-        <p className="short-hide mt-[clamp(0.75rem,2.6vh,1.75rem)] max-w-sm animate-fade font-heading text-lg leading-snug text-muted sm:max-w-md sm:text-xl">
+        <p
+          className={`short-hide mt-[clamp(0.75rem,2.6vh,1.75rem)] max-w-sm font-heading text-lg italic leading-snug text-muted sm:max-w-md sm:text-xl ${
+            show ? "animate-fade" : "opacity-0"
+          }`}
+        >
           Bridal jewellery for your most beautiful day. Our new website is
           opening soon.
         </p>
       </section>
 
       {/* contacts */}
-      <footer className="relative mx-auto w-full max-w-2xl animate-fade">
+      <footer
+        className={`relative mx-auto w-full max-w-2xl ${
+          show ? "animate-fade" : "opacity-0"
+        }`}
+      >
         <p className="short-hide mb-2.5 text-center text-sm text-muted">
           Message us on WhatsApp
         </p>
@@ -177,6 +305,9 @@ export default function ComingSoon() {
           ))}
         </ul>
       </footer>
+
+      {/* loader sits on top until the curtains have opened */}
+      {stage !== "done" && <Loader leaving={stage === "leaving"} />}
     </main>
   );
 }

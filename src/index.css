@@ -5,10 +5,12 @@
 
    Palette: deep claret and champagne gold (dark, default)
             ivory, wine and antique gold (light)
+   Fonts:   Barlow Condensed (tall headline) + Cormorant Garamond (elegant
+            brand name, tagline, numbers) + Inter (small body text)
 
    CONTENTS
      1. Dark-mode switch
-     2. Fonts
+     2. Fonts (self-hosted, files in public/fonts)
      3. Theme variables: LIGHT
      4. Theme variables: DARK
      5. Tailwind mapping + animations
@@ -20,8 +22,40 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /* ---------- 2. Fonts ----------
-   Cormorant Garamond is loaded from Google Fonts in index.html.
-   Inter stays self-hosted in public/fonts. */
+   Put these files in public/fonts:
+     BarlowCondensed-SemiBold.ttf            (you already have it)
+     BarlowCondensed-Bold.ttf                (you already have it)
+     Inter-VariableFont_opsz,wght.ttf        (you already have it)
+     CormorantGaramond-Variable.ttf          (new)
+     CormorantGaramond-Italic-Variable.ttf   (new) */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-Variable.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-Italic-Variable.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
 @font-face {
   font-family: "Inter";
   src: url("/fonts/Inter-VariableFont_opsz\,wght.ttf") format("truetype");
@@ -118,24 +152,38 @@
 }
 
 @theme {
-  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  /* Tall font: the big "Coming soon" headline */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  /* Elegant serif: brand name, tagline, phone numbers */
   --font-heading: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* One orchestrated entrance: gem draws, headline unveils, the rest fades in */
+  /* LOADER (plays first) */
   --animate-draw: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
-  --animate-unveil: unveil 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
-  --animate-fade: fade-in 1.4s ease 1.9s both;
-  --animate-shimmer: shimmer 10s linear 2.5s infinite;
+  --animate-name: name-in 1.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
+  --animate-progress: progress 2.3s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+
+  /* PAGE ENTRANCE (plays as the loader curtains open) */
+  --animate-unveil: unveil 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both;
+  --animate-fade: fade-in 1.2s ease 1.2s both;
+  --animate-shimmer: shimmer 10s linear 2.2s infinite;
 
   @keyframes draw {
     from { stroke-dashoffset: 1; opacity: 0.4; }
     to { stroke-dashoffset: 0; opacity: 1; }
   }
+  @keyframes name-in {
+    from { opacity: 0; letter-spacing: 0.55em; }
+    to { opacity: 1; letter-spacing: 0.24em; }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
   @keyframes unveil {
-    from { opacity: 0; filter: blur(10px); transform: translateY(14px); }
-    to { opacity: 1; filter: blur(0); transform: translateY(0); }
+    from { opacity: 0; filter: blur(10px); transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
   }
   @keyframes fade-in {
     from { opacity: 0; }
@@ -200,6 +248,7 @@
       animation-duration: 0.01ms !important;
       animation-delay: 0s !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
     }
   }
 }
