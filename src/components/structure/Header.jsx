@@ -44,11 +44,12 @@ const CloseIcon = () => (
 );
 
 const iconBtn =
-  "grid size-9 place-items-center rounded-sm text-muted transition-colors hover:text-accent sm:size-10";
+  "grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-thread/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent sm:size-10";
 
+// The current page gets a small bead (diamond) under its name
 const desktopLink = ({ isActive }) =>
-  `border-b py-1 transition-colors hover:text-accent ${
-    isActive ? "border-thread text-text" : "border-transparent text-muted"
+  `relative py-2 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent after:absolute after:-bottom-0.5 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rotate-45 after:bg-thread after:transition-opacity ${
+    isActive ? "text-text after:opacity-100" : "text-muted after:opacity-0 hover:after:opacity-50"
   }`;
 
 /* Finds the element that actually scrolls (the page container, since the
@@ -107,8 +108,8 @@ export default function Header() {
   }, [open]);
 
   const drawerLink = ({ isActive }) =>
-    `block py-3.5 font-heading text-3xl font-light transition-colors ${
-      isActive ? "text-text" : "text-muted hover:text-accent"
+    `flex items-center justify-between py-3 font-heading text-3xl font-light transition-colors after:size-2 after:rotate-45 after:bg-thread ${
+      isActive ? "text-text after:opacity-100" : "text-muted after:opacity-0 hover:text-accent"
     }`;
 
   /* The menu is rendered into <body> so no page animation or blur around the
@@ -136,11 +137,11 @@ export default function Header() {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className={`absolute inset-y-0 right-0 flex w-[min(20rem,86vw)] flex-col overflow-y-auto overscroll-contain border-l border-thread/40 bg-bg px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-text shadow-[-12px_0_40px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-out ${
-          open ? "translate-x-0" : "translate-x-full"
+        className={`absolute inset-y-0 left-0 flex w-[min(20rem,86vw)] flex-col overflow-y-auto overscroll-contain rounded-r-3xl border-r border-thread/40 bg-bg px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-text shadow-[12px_0_40px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-12 items-center justify-between">
+        <div className="flex h-12 flex-row-reverse items-center justify-between">
           <span className="font-heading text-xl font-medium tracking-wide">{shop.name}</span>
           <button
             ref={closeRef}
@@ -153,8 +154,8 @@ export default function Header() {
           </button>
         </div>
 
-        <nav aria-label="Main" className="mt-6">
-          <ul className="divide-y divide-thread/25 border-y border-thread/25">
+        <nav aria-label="Main" className="mt-8">
+          <ul>
             {pages.map((l) => (
               <li key={l.to}>
                 <NavLink to={l.to} onClick={close} className={drawerLink}>
@@ -165,7 +166,7 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="mt-6 divide-y divide-thread/25 border-y border-thread/25">
+        <div className="mt-8 rounded-2xl bg-thread/10 px-4">
           <Link
             to={paths.profile}
             onClick={close}
@@ -197,48 +198,55 @@ export default function Header() {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 border-b border-thread/30 bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur"
+        className="sticky top-0 z-30 bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur"
       >
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-          {/* left: logo / name */}
-          <Link to={paths.home} onClick={close} className="font-heading text-xl font-medium tracking-wide sm:text-2xl">
+        {/* phones: menu, centred name, cart. Larger screens: name, pages, icons */}
+        <div className="mx-auto grid h-16 max-w-5xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:h-20 sm:grid-cols-[1fr_auto_1fr] sm:px-6">
+          <button
+            ref={burgerRef}
+            type="button"
+            className={`${iconBtn} sm:hidden`}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(true)}
+          >
+            <MenuIcon />
+          </button>
+
+          <Link
+            to={paths.home}
+            onClick={close}
+            className="min-w-0 truncate text-center font-heading text-xl font-medium tracking-wide sm:text-left md:text-2xl"
+          >
             {shop.name}
           </Link>
 
-          {/* right: column one = pages, column two = icons */}
-          <div className="flex items-center gap-8">
-            <nav className="hidden items-center gap-7 text-sm sm:flex" aria-label="Main">
-              {pages.map((l) => (
-                <NavLink key={l.to} to={l.to} className={desktopLink}>
-                  {l.label}
-                </NavLink>
-              ))}
-            </nav>
+          <nav className="hidden items-center gap-6 text-sm sm:flex md:gap-9" aria-label="Main">
+            {pages.map((l) => (
+              <NavLink key={l.to} to={l.to} className={desktopLink}>
+                {l.label}
+              </NavLink>
+            ))}
+          </nav>
 
-            <div className="flex items-center">
-              {/* profile and theme live in the menu on small screens */}
-              <Link to={paths.profile} className={`${iconBtn} hidden sm:grid`} aria-label="Profile">
-                <UserIcon />
-              </Link>
-              <div className="hidden sm:block">
-                <ThemeToggle />
-              </div>
-              <Link to={paths.cart} className={iconBtn} aria-label="Cart">
-                <BagIcon />
-              </Link>
-              <button
-                ref={burgerRef}
-                type="button"
-                className={`${iconBtn} sm:hidden`}
-                aria-label="Open menu"
-                aria-expanded={open}
-                aria-controls="mobile-menu"
-                onClick={() => setOpen(true)}
-              >
-                <MenuIcon />
-              </button>
+          <div className="flex items-center justify-end">
+            {/* profile and theme live in the menu on small screens */}
+            <Link to={paths.profile} className={`${iconBtn} hidden sm:grid`} aria-label="Profile">
+              <UserIcon />
+            </Link>
+            <div className="hidden sm:block">
+              <ThemeToggle />
             </div>
+            <Link to={paths.cart} className={iconBtn} aria-label="Cart">
+              <BagIcon />
+            </Link>
           </div>
+        </div>
+
+        {/* the thread, with one bead at its centre */}
+        <div aria-hidden="true" className="relative h-px bg-gradient-to-r from-transparent via-thread/60 to-transparent">
+          <span className="absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-thread" />
         </div>
       </header>
 
