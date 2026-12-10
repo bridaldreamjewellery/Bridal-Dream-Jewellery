@@ -1,90 +1,64 @@
-import ArtFrame from "./ArtFrame";
+import ArtFrame, { Backdrop } from "./ArtFrame";
 
-/* A gilded member card: an avatar wearing a pendant and drop earrings, a fountain pen writing a line and a crown badge. Animated and themed. Its class names share one short prefix (pf-) so they cannot clash with yours. */
+/* An account page: a profile card with an avatar inside a slowly turning gold ring, name lines, a verified badge and two settings switches, one sliding. Minimal, themed. Its class names share one short prefix (pf-) so they cannot clash with yours. */
 const CSS = `
-.pf-write { animation: pf-write 3.2s ease-in-out infinite alternate; }
-.pf-pen { animation: pf-pen 3.2s ease-in-out infinite alternate; }
-@keyframes pf-write { 0% { stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
-@keyframes pf-pen { 0% { transform: translateX(0); } 100% { transform: translateX(116px); } }
+.pf-knob { animation: pf-knob 4s ease-in-out infinite alternate; }
+@keyframes pf-knob { 0%, 25% { transform: translateX(0); } 75%, 100% { transform: translateX(22px); } }
 @media (prefers-reduced-motion: reduce) {
-  .pf-write, .pf-pen { animation: none; }
-  .pf-write { stroke-dashoffset: 0; opacity: 1; }
-  .pf-pen { transform: translateX(116px); }
+  .pf-knob { animation: none; transform: translateX(22px); }
 }
 `;
 
-const SPARKLE = "M0 -14 Q1 -1 14 0 Q1 1 0 14 Q-1 1 -14 0 Q-1 -1 0 -14Z";
-
 export default function ProfileArt({ className = "", decorative = false }) {
   return (
-    <ArtFrame label="A gilded member card with an avatar wearing a pendant and earrings, a pen writing and a crown badge" css={CSS} className={className} decorative={decorative}>
-      <path d="M30 266 H390" className="stroke-text" strokeWidth="4" opacity="0.3" />
+    <ArtFrame label="A profile card with an avatar, a verified badge and two settings switches" css={CSS} className={className} decorative={decorative}>
       <defs>
         <clipPath id="pf-clip">
-          <circle cx="140" cy="126" r="37" />
+          <circle cx="140" cy="110" r="29" />
         </clipPath>
       </defs>
+      <Backdrop />
 
-      {/* card with a fine gold inner frame */}
-      <rect x="70" y="54" width="280" height="180" rx="18" className="fill-surface stroke-text" strokeWidth="5" />
-      <rect x="80" y="64" width="260" height="160" rx="11" className="stroke-thread" strokeWidth="1.5" opacity="0.7" />
+      {/* card */}
+      <rect x="70" y="46" width="280" height="178" rx="14" className="fill-surface stroke-text" strokeWidth="1.5" />
 
-      {/* avatar */}
-      <circle cx="140" cy="126" r="40" className="fill-accent-soft stroke-text" strokeWidth="5" />
+      {/* avatar with a turning dashed ring */}
+      <g transform="translate(140 110)">
+        <circle r="40" className="ar-spin ar-box stroke-thread" strokeWidth="1.25" strokeDasharray="2 6" />
+      </g>
+      <circle cx="140" cy="110" r="30" className="fill-accent-soft stroke-text" strokeWidth="1.5" />
       <g clipPath="url(#pf-clip)">
-        <path d="M98 176 C98 140 182 140 182 176 Z" className="fill-accent stroke-text" strokeWidth="4" />
-        {/* pendant on a fine chain */}
-        <path d="M124 146 C128 166 152 166 156 146" className="stroke-bg" strokeWidth="2.5" />
-        <path d="M140 164 L134 170 L140 180 L146 170 Z" className="fill-bg stroke-text" strokeWidth="2" />
+        <path d="M104 146 C108 122 172 122 176 146 Z" className="fill-surface-alt stroke-text" strokeWidth="1.5" />
       </g>
       <g className="ar-bob">
-        <circle cx="140" cy="112" r="15" className="fill-bg stroke-text" strokeWidth="4" />
-        {/* drop earrings */}
-        <circle cx="124" cy="121" r="3" className="fill-accent stroke-text" strokeWidth="2" />
-        <circle cx="156" cy="121" r="3" className="fill-accent stroke-text" strokeWidth="2" />
+        <circle cx="140" cy="102" r="10" className="fill-bg stroke-text" strokeWidth="1.5" />
       </g>
 
-      {/* text lines */}
-      <path d="M196 100 H316" className="stroke-text" strokeWidth="10" opacity="0.85" />
-      <path d="M196 124 H296" className="stroke-text" strokeWidth="6" opacity="0.25" />
-      <path d="M196 148 H312" className="stroke-text" strokeWidth="6" opacity="0.2" />
-      <path d="M196 148 H312" pathLength="1" strokeDasharray="1" className="pf-write stroke-accent" strokeWidth="6" />
-
-      {/* tags */}
-      <rect x="92" y="196" width="74" height="24" rx="12" className="fill-accent-soft stroke-text" strokeWidth="3" />
-      <path d="M110 208 C106 204 108 199 111 199 C113 199 114 200 115 201 C116 200 117 199 119 199 C122 199 124 204 115 211 Z" className="fill-accent" transform="translate(-1 0)" />
-      <path d="M132 208 H152" className="stroke-text" strokeWidth="3" opacity="0.4" />
-      <rect x="176" y="196" width="104" height="24" rx="12" className="fill-surface stroke-text" strokeWidth="3" />
-      <path d="M196 208 H260" className="stroke-text" strokeWidth="3" opacity="0.3" />
-
-      {/* fountain pen writing the last line */}
-      <g transform="translate(196 148)">
-        <g className="pf-pen">
-          <g transform="rotate(-40)">
-            <rect x="16" y="-7" width="54" height="14" className="fill-accent stroke-text" strokeWidth="3.5" />
-            <path d="M0 0 L16 -7 V7 Z" className="fill-bg stroke-text" strokeWidth="3.5" strokeLinejoin="round" />
-            <rect x="70" y="-7" width="12" height="14" rx="2" className="fill-thread stroke-text" strokeWidth="3.5" />
-            <path d="M16 -7 V7" className="stroke-thread" strokeWidth="4" />
-          </g>
-        </g>
-      </g>
-
-      {/* crown badge */}
-      <g transform="translate(344 60)">
+      {/* verified badge */}
+      <g transform="translate(166 134)">
         <g className="ar-pulse ar-box">
-          <circle r="21" className="fill-accent stroke-text" strokeWidth="4" />
-          <path d="M-10 6 L-12 -6 L-5 0 L0 -9 L5 0 L12 -6 L10 6 Z" className="stroke-on-accent" strokeWidth="3.5" />
-          <path d="M-10 11 H10" className="stroke-on-accent" strokeWidth="3.5" />
+          <circle r="9" className="fill-accent" />
+          <path d="M-4 0.5 l3 3 l5.5 -6.5" className="stroke-on-accent" strokeWidth="1.75" />
         </g>
       </g>
 
-      {/* sparkles */}
-      <g transform="translate(40 90)">
-        <path d={SPARKLE} className="ar-twinkle ar-box fill-accent" style={{ animationDelay: "0.2s" }} />
-      </g>
-      <g transform="translate(392 214) scale(0.8)">
-        <path d={SPARKLE} className="ar-twinkle ar-box fill-accent" style={{ animationDelay: "1.2s" }} />
-      </g>
+      {/* name lines */}
+      <path d="M198 96 H300" className="stroke-text" strokeWidth="6" opacity="0.85" />
+      <path d="M198 114 H266" className="stroke-text" strokeWidth="4" opacity="0.28" />
+      <path d="M198 128 H284" className="stroke-text" strokeWidth="4" opacity="0.18" />
+
+      {/* divider */}
+      <path d="M92 160 H328" className="stroke-silver" strokeWidth="1" opacity="0.45" />
+
+      {/* switch, on (slides) */}
+      <path d="M92 178 H152" className="stroke-text" strokeWidth="3.5" opacity="0.4" />
+      <rect x="290" y="170" width="38" height="16" rx="8" className="stroke-thread" strokeWidth="1.5" />
+      <circle cx="298" cy="178" r="5" className="pf-knob fill-thread" />
+
+      {/* switch, off */}
+      <path d="M92 204 H138" className="stroke-text" strokeWidth="3.5" opacity="0.3" />
+      <rect x="290" y="196" width="38" height="16" rx="8" className="stroke-silver" strokeWidth="1.5" />
+      <circle cx="298" cy="204" r="5" className="fill-silver" />
     </ArtFrame>
   );
 }

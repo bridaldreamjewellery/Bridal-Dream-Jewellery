@@ -1,19 +1,8 @@
 import { useEffect, useState } from "react";
-import ThemeToggle from "./ui/custom/controls/ThemeToggle";
 
 const contacts = [
-  {
-    name: "M Babar",
-    role: "Owner",
-    display: "0307 0139254",
-    wa: "923070139254",
-  },
-  {
-    name: "M Areeb Husain",
-    role: null,
-    display: "0326 4131918",
-    wa: "923264131918",
-  },
+  { name: "M Babar", role: "Owner", display: "0307 0139254", wa: "923070139254" },
+  { name: "M Areeb Husain", role: null, display: "0326 4131918", wa: "923264131918" },
 ];
 
 const message = encodeURIComponent(
@@ -24,6 +13,16 @@ const message = encodeURIComponent(
 const LOADER_MIN = 2700; // loader stays at least this long so the gem finishes drawing
 const LOADER_MAX = 4500; // never wait longer than this for fonts
 const CURTAIN_MS = 1300; // time the curtains take to open
+
+// Little stars around the headline (position inside the centrepiece, size in px, delay)
+const sparkles = [
+  { top: "16%", left: "13%", size: 14, delay: "0s" },
+  { top: "28%", left: "86%", size: 18, delay: "1.1s", ruby: true },
+  { top: "60%", left: "8%", size: 10, delay: "2.2s" },
+  { top: "68%", left: "91%", size: 12, delay: "0.6s" },
+  { top: "8%", left: "64%", size: 10, delay: "1.8s" },
+  { top: "80%", left: "27%", size: 9, delay: "2.9s", ruby: true },
+];
 
 function prefersReducedMotion() {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -59,9 +58,25 @@ function Gem({ className = "", style }) {
   );
 }
 
+/* A four-point star */
+function Sparkle({ size, style, className = "", fill = "var(--gold-b)" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      className={className}
+      style={{ ...style, fill }}
+      aria-hidden="true"
+    >
+      <path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z" />
+    </svg>
+  );
+}
+
 /* ---------------------------------------------------------------------------
    LOADER
-   1. A gold diamond draws itself on a claret screen
+   1. A gold diamond draws itself on the black screen
    2. "Bridal Dream" opens up letter by letter spacing
    3. A hairline fills underneath
    4. The loader fades, then the screen parts like curtains (top up, bottom down)
@@ -74,7 +89,6 @@ function Loader({ leaving }) {
       aria-live="polite"
       aria-label="Loading Bridal Dream"
     >
-      {/* the two curtain halves */}
       <div
         className="absolute inset-x-0 top-0 h-1/2 bg-bg transition-transform ease-[cubic-bezier(0.76,0,0.24,1)]"
         style={{
@@ -92,27 +106,20 @@ function Loader({ leaving }) {
         }}
       />
 
-      {/* gold seam where the curtains meet */}
       <div
         className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-thread/60 transition-opacity duration-500"
         style={{ opacity: leaving ? 0 : 1 }}
         aria-hidden="true"
       />
 
-      {/* loader content, fades out before the curtains move */}
       <div
         className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500"
         style={{ opacity: leaving ? 0 : 1 }}
       >
-        <Gem
-          className="animate-draw"
-          style={{ width: "clamp(3.5rem, 9vh, 5rem)" }}
-        />
-
+        <Gem className="animate-draw" style={{ width: "clamp(3.5rem, 9vh, 5rem)" }} />
         <p className="mt-6 animate-name pl-[0.24em] font-heading text-[clamp(1.5rem,6vw,2.25rem)] font-light">
           Bridal Dream
         </p>
-
         <div className="mt-6 h-px w-[clamp(8rem,40vw,13rem)] overflow-hidden bg-thread/20">
           <div className="h-full origin-left animate-progress bg-thread" />
         </div>
@@ -125,7 +132,6 @@ export default function ComingSoon() {
   // "loading" -> "leaving" (curtains open, page animates in) -> "done" (loader removed)
   const [stage, setStage] = useState("loading");
 
-  // Run the loader: wait for the minimum time AND the fonts (but never too long)
   useEffect(() => {
     const reduced = prefersReducedMotion();
     const minWait = reduced ? 300 : LOADER_MIN;
@@ -158,111 +164,115 @@ export default function ComingSoon() {
   }, []);
 
   const show = stage !== "loading"; // page animations start as the curtains open
-
-  const headlineSize = "clamp(4rem, min(27vw, 19vh), 14rem)";
+  const headlineSize = "clamp(4rem, min(27vw, 17vh), 13rem)";
 
   return (
-    // Fixed to the screen: nothing here can scroll. Short screens
+    // Fixed to the screen: the page itself never scrolls. Short screens
     // (landscape phones) drop the small extras so everything still fits.
-    <main className="fixed inset-0 grid grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-bg px-7 pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] font-body text-text transition-colors duration-500 sm:px-14 sm:pt-10 sm:pb-10">
-      {/* candle-light glow */}
-      <div className="bd-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+    <div className="relative min-h-[calc(100dvh-4rem)] overflow-hidden bg-bg font-body text-text transition-colors duration-500">
+      <main className="grid min-h-[calc(100dvh-4rem)] grid-rows-[minmax(0,1fr)_auto] px-7 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-14 sm:pb-10">
+        {/* candle-light glow */}
+        <div className="bd-glow pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      {/* double hairline gold frame */}
-      <div className="pointer-events-none absolute inset-3 border border-thread/50 sm:inset-5" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-[18px] border border-thread/15 sm:inset-[28px]" aria-hidden="true" />
+        {/* double hairline gold frame with gold corners */}
+        <div className="pointer-events-none absolute inset-3 border border-thread/45 sm:inset-5" aria-hidden="true">
+          <span className="absolute -top-px -left-px size-5 border-t-2 border-l-2 border-thread" />
+          <span className="absolute -top-px -right-px size-5 border-t-2 border-r-2 border-thread" />
+          <span className="absolute -bottom-px -left-px size-5 border-b-2 border-l-2 border-thread" />
+          <span className="absolute -right-px -bottom-px size-5 border-r-2 border-b-2 border-thread" />
+        </div>
+        <div className="pointer-events-none absolute inset-[18px] border border-thread/15 sm:inset-[28px]" aria-hidden="true" />
 
-      {/* brand + theme toggle */}
-      <header
-        className={`relative grid grid-cols-[2.75rem_1fr_2.75rem] items-center ${
-          show ? "animate-fade" : "opacity-0"
-        }`}
-      >
-        <span aria-hidden="true" />
-        <div className="text-center">
-          <p className="font-heading text-2xl font-medium leading-none tracking-wide sm:text-3xl">
-            Bridal Dream
+        {/* centrepiece */}
+        <section className="relative flex min-h-0 flex-col items-center justify-center text-center">
+          {sparkles.map((s, i) => (
+            <Sparkle
+              key={i}
+              size={s.size}
+              fill={s.ruby ? "var(--ruby)" : undefined}
+              className={`absolute ${show ? "sparkle" : "opacity-0"}`}
+              style={{ top: s.top, left: s.left, animationDelay: s.delay }}
+            />
+          ))}
+
+          <Gem
+            className={`short-hide-gem ${show ? "animate-draw" : "opacity-0"}`}
+            style={{ width: "clamp(1.75rem, 5.2vh, 2.9rem)" }}
+          />
+
+          <div className="gold-halo mt-[clamp(0.5rem,2vh,1.25rem)]">
+            <h1 className={`font-display font-semibold uppercase ${show ? "animate-unveil" : "opacity-0"}`}>
+              <span
+                className="gold-text block animate-shimmer px-[0.1em] pb-[0.04em] leading-[0.9] tracking-[0.06em]"
+                style={{ fontSize: headlineSize }}
+              >
+                Coming
+              </span>
+              <span
+                className="gold-text block animate-shimmer px-[0.1em] pb-[0.04em] leading-[0.9] tracking-[0.06em]"
+                style={{ fontSize: headlineSize }}
+              >
+                Soon
+              </span>
+            </h1>
+          </div>
+
+          {/* gold rule with a diamond */}
+          <div
+            className={`mt-[clamp(0.6rem,2vh,1.5rem)] flex w-[clamp(10rem,50vw,20rem)] items-center gap-3 ${
+              show ? "animate-fade" : "opacity-0"
+            }`}
+            aria-hidden="true"
+          >
+            <span className="gold-rule h-px flex-1" />
+            <span className="ruby-gem size-2.5 rotate-45" />
+            <span className="gold-rule h-px flex-1" />
+          </div>
+
+          <p
+            className={`short-hide mt-[clamp(0.6rem,2vh,1.25rem)] max-w-sm font-heading text-lg italic leading-snug text-muted sm:max-w-md sm:text-xl ${
+              show ? "animate-fade" : "opacity-0"
+            }`}
+          >
+            Bridal jewellery for your most beautiful day. Our new website is opening soon.
           </p>
-          <p className="short-hide mt-1.5 text-xs tracking-wide text-muted sm:text-sm">
+          <p className={`short-hide mt-2 text-xs tracking-wide text-muted sm:text-sm ${show ? "animate-fade" : "opacity-0"}`}>
             Artificial jewellery, Ichhra Bazar, Lahore
           </p>
-        </div>
-        <ThemeToggle />
-      </header>
+        </section>
 
-      {/* centrepiece */}
-      <section className="relative flex min-h-0 flex-col items-center justify-center text-center">
-        <Gem
-          className={`short-hide-gem ${show ? "animate-draw" : "opacity-0"}`}
-          style={{ width: "clamp(1.75rem, 5.2vh, 2.9rem)" }}
-        />
-
-        <h1
-          className={`mt-[clamp(0.5rem,2.2vh,1.5rem)] font-display font-semibold uppercase ${
-            show ? "animate-unveil" : "opacity-0"
-          }`}
-        >
-          <span
-            className="gold-text block animate-shimmer px-[0.1em] pb-[0.04em] leading-[0.9] tracking-[0.06em]"
-            style={{ fontSize: headlineSize }}
-          >
-            Coming
-          </span>
-          <span
-            className="gold-text block animate-shimmer px-[0.1em] pb-[0.04em] leading-[0.9] tracking-[0.06em]"
-            style={{ fontSize: headlineSize }}
-          >
-            Soon
-          </span>
-        </h1>
-
-        <p
-          className={`short-hide mt-[clamp(0.75rem,2.6vh,1.75rem)] max-w-sm font-heading text-lg italic leading-snug text-muted sm:max-w-md sm:text-xl ${
-            show ? "animate-fade" : "opacity-0"
-          }`}
-        >
-          Bridal jewellery for your most beautiful day. Our new website is
-          opening soon.
-        </p>
-      </section>
-
-      {/* contacts */}
-      <footer
-        className={`relative mx-auto w-full max-w-2xl ${
-          show ? "animate-fade" : "opacity-0"
-        }`}
-      >
-        <p className="short-hide mb-2.5 text-center text-sm text-muted">
-          Message us on WhatsApp
-        </p>
-        <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-4">
-          {contacts.map((c) => (
-            <li key={c.wa}>
-              <a
-                href={`https://wa.me/${c.wa}?text=${message}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Chat with ${c.name} on WhatsApp`}
-                className="group flex items-center justify-between gap-4 rounded-sm border border-thread/50 px-5 py-2.5 text-text transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-on-accent focus-visible:bg-accent focus-visible:text-on-accent"
-              >
-                <span className="text-left">
-                  <span className="block text-sm text-muted transition-colors group-hover:text-on-accent group-focus-visible:text-on-accent">
-                    {c.name}
-                    {c.role && <span className="ml-2">({c.role})</span>}
+        {/* contacts */}
+        <footer className={`relative mx-auto w-full max-w-2xl ${show ? "animate-fade" : "opacity-0"}`}>
+          <p className="short-hide mb-2.5 text-center text-sm text-muted">Message us on WhatsApp</p>
+          <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-4">
+            {contacts.map((c) => (
+              <li key={c.wa}>
+                <a
+                  href={`https://wa.me/${c.wa}?text=${message}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Chat with ${c.name} on WhatsApp`}
+                  className="group flex items-center justify-between gap-4 rounded-sm border border-thread/60 bg-surface/60 px-5 py-2.5 text-text shadow-soft backdrop-blur-sm transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-on-accent focus-visible:bg-accent focus-visible:text-on-accent"
+                >
+                  <span className="text-left">
+                    <span className="block text-sm text-muted transition-colors group-hover:text-on-accent group-focus-visible:text-on-accent">
+                      {c.name}
+                      {c.role && <span className="ml-2">({c.role})</span>}
+                    </span>
+                    <span className="block font-heading text-2xl font-medium leading-tight tracking-wide">
+                      {c.display}
+                    </span>
                   </span>
-                  <span className="block font-heading text-2xl font-medium leading-tight tracking-wide">
-                    {c.display}
-                  </span>
-                </span>
-                <WhatsAppIcon className="size-6 shrink-0 text-accent transition-colors group-hover:text-on-accent group-focus-visible:text-on-accent" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </footer>
+                  <WhatsAppIcon className="size-6 shrink-0 text-accent transition-colors group-hover:text-on-accent group-focus-visible:text-on-accent" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </footer>
+      </main>
 
       {/* loader sits on top until the curtains have opened */}
       {stage !== "done" && <Loader leaving={stage === "leaving"} />}
-    </main>
+    </div>
   );
 }

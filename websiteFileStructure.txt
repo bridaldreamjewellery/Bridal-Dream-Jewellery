@@ -1,0 +1,129 @@
+WEBSITE FILE STRUCTURE
+Root: bridalDreamJewellery/
+
+Current project tree. Empty directories, environment secrets, dependencies,
+generated build output, and Git metadata are excluded.
+
+|-- bridalDreamJewellery
+|   |-- env
+|   |   \-- var.js
+|   |-- public
+|   |   \-- fonts
+|   |       |-- BarlowCondensed-Bold.ttf
+|   |       |-- BarlowCondensed-SemiBold.ttf
+|   |       |-- CormorantGaramond-Italic-Variable.ttf
+|   |       |-- CormorantGaramond-Variable.ttf
+|   |       |-- Inter-VariableFont_opsz,wght.ttf
+|   |       |-- OFL.txt
+|   |       \-- SpaceGrotesk-VariableFont_wght.ttf
+|   |-- src
+|   |   |-- components
+|   |   |   |-- home
+|   |   |   |   |-- FeaturedProducts.jsx
+|   |   |   |   \-- HeroSection.jsx
+|   |   |   |-- shop
+|   |   |   |   |-- CardParts.jsx
+|   |   |   |   |-- CardSkeleton.jsx
+|   |   |   |   |-- Cards.module.css
+|   |   |   |   |-- FeaturedCard.jsx
+|   |   |   |   \-- ProductCard.jsx
+|   |   |   |-- structure
+|   |   |   |   |-- Footer.jsx
+|   |   |   |   \-- Header.jsx
+|   |   |   \-- user
+|   |   |       |-- profile
+|   |   |       |   |-- ProfileDrawer.jsx
+|   |   |       |   \-- profileMeta.js
+|   |   |       |-- SidePanel.jsx
+|   |   |       \-- UserProfileCard.jsx
+|   |   |-- context
+|   |   |   |-- ThemeContext.jsx
+|   |   |   |-- themeContext.js
+|   |   |   \-- useTheme.js
+|   |   |-- data
+|   |   |   \-- shop.js
+|   |   |-- layouts
+|   |   |   |-- AccountLayout.jsx
+|   |   |   |-- DocumentTitle.jsx
+|   |   |   \-- SiteLayout.jsx
+|   |   |-- lib
+|   |   |   |-- appwrite
+|   |   |   |   |-- accountExtras.js
+|   |   |   |   |-- AppwriteClient.js
+|   |   |   |   |-- order.js
+|   |   |   |   |-- product.js
+|   |   |   |   |-- sale.js
+|   |   |   |   |-- TableService.js
+|   |   |   |   \-- user.js
+|   |   |   \-- local
+|   |   |       \-- LocalStore.js
+|   |   |-- pages
+|   |   |   |-- shop
+|   |   |   |   |-- AllProducts.jsx
+|   |   |   |   |-- AllProducts.module.css
+|   |   |   |   |-- Products.jsx
+|   |   |   |   \-- Products.module.css
+|   |   |   |-- static
+|   |   |   |   |-- Components.jsx
+|   |   |   |   |-- Contact.jsx
+|   |   |   |   |-- Disclaimer.jsx
+|   |   |   |   |-- FAQs.jsx
+|   |   |   |   |-- Home.jsx
+|   |   |   |   |-- Privacy.jsx
+|   |   |   |   |-- sectionId.js
+|   |   |   |   |-- StaticPage.jsx
+|   |   |   |   \-- TermsAndConditions.jsx
+|   |   |   \-- user
+|   |   |       |-- Cart.jsx
+|   |   |       |-- Profile.jsx
+|   |   |       |-- Settings.jsx
+|   |   |       \-- Wishlist.jsx
+|   |   |-- router
+|   |   |   |-- path.js
+|   |   |   \-- useProfileSync.js
+|   |   |-- store
+|   |   |   |-- features
+|   |   |   |   |-- cartSlice.js
+|   |   |   |   |-- ordersSlice.js
+|   |   |   |   |-- productsSlice.js
+|   |   |   |   \-- userSlice.js
+|   |   |   \-- store.js
+|   |   |-- ui
+|   |   |   |-- art
+|   |   |   |   \-- images
+|   |   |   |       |-- ArtFrame.jsx
+|   |   |   |       |-- ContactArt.jsx
+|   |   |   |       |-- Disclaimer.jsx
+|   |   |   |       |-- ErrorArt.jsx
+|   |   |   |       |-- FaqArt.jsx
+|   |   |   |       |-- NoResultsArt.jsx
+|   |   |   |       |-- PrivacyArt.jsx
+|   |   |   |       |-- ProductsArt.jsx
+|   |   |   |       |-- ProfileArt.jsx
+|   |   |   |       \-- TermsArt.jsx
+|   |   |   \-- custom
+|   |   |       |-- buttons
+|   |   |       |   |-- ActionButton.jsx
+|   |   |       |   |-- DualCombination.jsx
+|   |   |       |   |-- RoundedWithIcon.jsx
+|   |   |       |   \-- SimpleButton.jsx
+|   |   |       |-- controls
+|   |   |       |   \-- ThemeToggle.jsx
+|   |   |       \-- inputs
+|   |   |           \-- TextInput.jsx
+|   |   |-- App.jsx
+|   |   |-- ComingSoon.jsx
+|   |   |-- index.css
+|   |   \-- main.jsx
+|   |-- .env.sample
+|   |-- .gitignore
+|   |-- .oxlintrc.json
+|   |-- appwrite.config.json
+|   |-- index.html
+|   |-- package-lock.json
+|   |-- package.json
+|   |-- README.md
+|   |-- vite.config.js
+|   |-- websiteFileStructure.txt
+|   |-- websiteGuide.txt
+|   \-- wrangler.jsonc

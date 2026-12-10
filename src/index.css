@@ -3,8 +3,9 @@
 /* ==========================================================================
    INDEX.CSS for the Bridal Dream website
 
-   Palette: deep claret and champagne gold (dark, default)
-            ivory, wine and antique gold (light)
+   Palette: black, charcoal and smoke gray with champagne gold and silver (dark, default)
+            smoke white, soft gray and graphite with antique gold and silver (light)
+            Neutrals are true or cool grays. One ruby red is used as a small jewel accent only.
    Fonts:   Barlow Condensed (tall headline) + Cormorant Garamond (elegant
             brand name, tagline, numbers) + Inter (small body text)
 
@@ -64,32 +65,36 @@
   font-display: swap;
 }
 
-/* ---------- 3. LIGHT: ivory, wine, antique gold ---------- */
+/* ---------- 3. LIGHT: smoke white, graphite, antique gold, silver ---------- */
 :root {
   color-scheme: light;
 
-  --bg: #fbf6ef;
-  --surface: #f4ece1;
-  --surface-alt: #eaddd0;
-  --border: #dccabb;
-  --text: #2a0f16;
-  --text-muted: #6e5359;
+  --bg: #f5f5f6;
+  --surface: #ececee;
+  --surface-alt: #e0e0e3;
+  --border: #cfd0d5;
+  --text: #121214;
+  --text-muted: #585b63;
 
-  --accent: #7a1b34;
-  --accent-hover: #5e1226;
-  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  /* Buttons and highlights are graphite; the gold lives in --thread */
+  --accent: #1d1e22;
+  --accent-hover: #000000;
+  --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--bg));
   --on-accent: #ffffff;
   --link: var(--accent);
 
-  --thread: #b0842f; /* decorative gold: frame, gem, dividers */
+  --thread: #a98a3d; /* decorative gold: frame, gem, dividers */
+  --silver: #8b8f98; /* decorative silver: secondary lines and details */
+  --ruby: #a8102e; /* ruby jewel accent: small touches only */
+  --ruby-deep: #6f0a1c; /* the dark heart of the ruby */
 
-  /* Gilded headline gradient */
-  --gold-a: #7a1b34;
-  --gold-b: #b0842f;
-  --gold-c: #9c2a46;
+  /* Gilded headline gradient: graphite, gold, silver */
+  --gold-a: #34353a;
+  --gold-b: #b8933a;
+  --gold-c: #8b8f98;
 
   --success: #2f7d4f;
-  --warning: #a8661a;
+  --warning: #9a7420;
   --error: #c0392b;
 
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
@@ -97,37 +102,40 @@
   --overlay: rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- 4. DARK (default): deep claret, champagne gold ---------- */
+/* ---------- 4. DARK (default): black, charcoal, smoke gray, champagne gold, silver ---------- */
 :root[data-theme="dark"],
 .dark {
   color-scheme: dark;
 
-  --bg: #1a0b10;
-  --surface: #240f17;
-  --surface-alt: #2f1620;
-  --border: #4a2a33;
-  --text: #f6ede4;
-  --text-muted: #b9a3a3;
+  --bg: #0b0b0c;
+  --surface: #131315;
+  --surface-alt: #1c1c1f;
+  --border: #2d2d32;
+  --text: #f3f3f4;
+  --text-muted: #a3a5ac;
 
-  --accent: #e2c88f;
-  --accent-hover: #f0dcaa;
-  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--bg));
-  --on-accent: #1a0b10;
+  --accent: #d6b86c;
+  --accent-hover: #e8d08e;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  --on-accent: #0b0b0c;
   --link: var(--accent);
 
-  --thread: #c4a266;
+  --thread: #b99b52;
+  --silver: #c3c6cc;
+  --ruby: #d92d4c; /* brighter in dark mode so it glows on black */
+  --ruby-deep: #8f0f27;
 
-  --gold-a: #c4a266;
-  --gold-b: #f6e6b8;
-  --gold-c: #dcbf85;
+  --gold-a: #b99b52;
+  --gold-b: #f3e3b0;
+  --gold-c: #c3c6cc;
 
   --success: #5fb882;
-  --warning: #e0a458;
-  --error: #e0674f;
+  --warning: #d9a848;
+  --error: #e0594a;
 
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   --card-shadow: rgba(0, 0, 0, 0.5);
-  --overlay: rgba(0, 0, 0, 0.65);
+  --overlay: rgba(0, 0, 0, 0.7);
 }
 
 /* ---------- 5. Tailwind mapping + animations ---------- */
@@ -144,6 +152,9 @@
   --color-on-accent: var(--on-accent);
   --color-link: var(--link);
   --color-thread: var(--thread);
+  --color-silver: var(--silver);
+  --color-ruby: var(--ruby);
+  --color-ruby-deep: var(--ruby-deep);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
@@ -255,22 +266,33 @@
 
 /* ---------- 7. Coming soon helpers ---------- */
 
-/* Soft candle-light glow behind the headline */
+/* Spotlight behind the headline: a gold pool, a soft beam falling from the top
+   and a silver wash below. This is what gives the page its candle-lit luxury feel. */
 .bd-glow {
   background:
     radial-gradient(
-      55% 40% at 50% 44%,
-      color-mix(in srgb, var(--thread) 16%, transparent),
+      60% 46% at 50% 46%,
+      color-mix(in srgb, var(--gold-b) 20%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--gold-b) 9%, transparent),
+      transparent 38%
+    ),
+    radial-gradient(
+      34% 26% at 50% 68%,
+      color-mix(in srgb, var(--ruby) 11%, transparent),
       transparent 72%
     ),
     radial-gradient(
-      90% 60% at 50% 110%,
-      color-mix(in srgb, var(--accent) 8%, transparent),
+      90% 60% at 50% 112%,
+      color-mix(in srgb, var(--silver) 10%, transparent),
       transparent 70%
     );
 }
 
-/* Gilded text: a slow band of light passes across the letters */
+/* Gilded text: a slow band of light passes across the letters (gold into silver) */
 .gold-text {
   background-image: linear-gradient(
     100deg,
@@ -294,7 +316,7 @@
 }
 
 /* Landscape phones and very short windows: keep everything on one screen */
-@media (max-height: 560px) {
+@media (max-height: 640px) {
   .short-hide-gem {
     display: none;
   }
@@ -302,5 +324,70 @@
 @media (max-height: 500px) {
   .short-hide {
     display: none;
+  }
+}
+
+/* ---------- 8. Luxury touches for the coming soon page ---------- */
+
+/* A soft golden halo around the gilded headline.
+   It lives on a wrapper because the headline itself animates its own filter. */
+.gold-halo {
+  filter: drop-shadow(0 0 32px color-mix(in srgb, var(--gold-b) 24%, transparent));
+}
+
+/* Four-point sparkles that fade in and out */
+.sparkle {
+  animation: sparkle 4s ease-in-out infinite both;
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0.08; transform: scale(0.55) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+/* Gold hairline with a diamond in the middle */
+.gold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--thread) 30%,
+    var(--gold-b) 50%,
+    var(--thread) 70%,
+    transparent
+  );
+}
+
+/* The ruby: a faceted red jewel set in gold that glows like a heartbeat */
+.ruby-gem {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ruby) 55%, white) 0%,
+    var(--ruby) 45%,
+    var(--ruby-deep) 100%
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold-b) 75%, transparent),
+    0 0 8px color-mix(in srgb, var(--ruby) 45%, transparent);
+  animation: ruby-beat 3.4s ease-in-out infinite;
+}
+@keyframes ruby-beat {
+  0%, 40%, 100% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--gold-b) 75%, transparent),
+      0 0 8px color-mix(in srgb, var(--ruby) 40%, transparent);
+  }
+  10% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--gold-b) 90%, transparent),
+      0 0 20px 3px color-mix(in srgb, var(--ruby) 85%, transparent);
+  }
+  22% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--gold-b) 75%, transparent),
+      0 0 10px color-mix(in srgb, var(--ruby) 50%, transparent);
+  }
+  30% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--gold-b) 85%, transparent),
+      0 0 16px 2px color-mix(in srgb, var(--ruby) 70%, transparent);
   }
 }

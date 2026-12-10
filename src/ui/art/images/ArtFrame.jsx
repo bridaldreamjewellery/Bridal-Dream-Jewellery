@@ -1,20 +1,31 @@
-/* Shared frame for the art components other than FaqArt.
-   Props: label (screen reader text), css (the art's own CSS), className, decorative. */
+/* Shared frame for the page art (everything except FaqArt and CustomStudio).
+   Props: label (screen reader text), css (the art's own CSS), className, decorative.
+   Also exports <Backdrop />, the fine concentric-line pattern the drawings sit on.
+   Colours come from your theme (text, bg, surface, accent, thread, silver). */
 const BASE_CSS = `
 .ar-box { transform-box: fill-box; transform-origin: 50% 50%; }
-.ar-bob { animation: ar-bob 3.2s ease-in-out infinite; }
-.ar-float { animation: ar-float 4.6s ease-in-out infinite; }
-.ar-twinkle { animation: ar-twinkle 2.8s ease-in-out infinite; }
-.ar-pulse { animation: ar-pulse 2.4s ease-in-out infinite; }
-@keyframes ar-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
-@keyframes ar-float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-9px) rotate(4deg); } }
-@keyframes ar-twinkle { 0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
-@keyframes ar-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.ar-bob { animation: ar-bob 5s ease-in-out infinite; }
+.ar-float { animation: ar-float 6s ease-in-out infinite; }
+.ar-pulse { animation: ar-pulse 3.6s ease-in-out infinite; }
+.ar-spin { animation: ar-spin 30s linear infinite; }
+@keyframes ar-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@keyframes ar-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes ar-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes ar-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .ar-bob, .ar-float, .ar-twinkle, .ar-pulse { animation: none; }
-  .ar-twinkle { opacity: 1; transform: scale(0.8); }
+  .ar-bob, .ar-float, .ar-pulse, .ar-spin { animation: none; }
 }
 `;
+
+export function Backdrop({ cx = 210, cy = 135 }) {
+  return (
+    <g className="stroke-silver" strokeWidth="1" fill="none" aria-hidden="true">
+      <circle cx={cx} cy={cy} r="62" opacity="0.3" />
+      <circle cx={cx} cy={cy} r="98" opacity="0.2" />
+      <circle cx={cx} cy={cy} r="134" opacity="0.32" strokeDasharray="2 7" />
+    </g>
+  );
+}
 
 export default function ArtFrame({ label, css = "", className = "", decorative = false, children }) {
   const a11y = decorative ? { "aria-hidden": "true" } : { role: "img", "aria-label": label };

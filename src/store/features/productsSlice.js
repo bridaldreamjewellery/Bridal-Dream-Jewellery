@@ -1,0 +1,173 @@
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import AppwriteClient from "../../lib/appwrite/AppwriteClient";
+import { productService } from "../../lib/appwrite/product";
+import { SaleService, saleService } from "../../lib/appwrite/sale";
+
+const withSales = async (products) => {
+  const sales = await saleService.listActive().catch(() => []);
+  return { products: products.map((p) => SaleService.priceProduct(p, sales)), sales };
+};
+
+export const fetchProducts = createAsyncThunk("products/fetchList", async (params = {}, { rejectWithValue }) => {
+  try {
+    const page = await productService.list(params);
+    const { products, sales } = await withSales(page.items);
+    return { ...page, items: products, sales, params };
+  } catch (error) {
+    return rejectWithValue(AppwriteClient.toMessage(error));
+  }
+});
+
+export const fetchProductBySlug = createAsyncThunk("products/fetchBySlug", async (slug, { rejectWithValue }) => {
+  try {
+    const product = await productService.getBySlug(slug);
+    const related = await productService.listRelated(product).catch(() => []);
+    const { products } = await withSales([product, ...related]);
+    return { product: products[0], related: products.slice(1) };
+  } catch (error) {
+    return rejectWithValue(AppwriteClient.toMessage(error));
+  }
+});
+
+export const fetchProductById = createAsyncThunk("products/fetchById", async (productId, { rejectWithValue }) => {
+  try {
+    const product = await productService.getById(productId);
+    const related = await productService.listRelated(product).catch(() => []);
+    const { products } = await withSales([product, ...related]);
+    return { product: products[0], related: products.slice(1) };
+  } catch (error) {
+    return rejectWithValue(AppwriteClient.toMessage(error));
+  }
+});
+
+export const fetchFeatured = createAsyncThunk("products/fetchFeatured", async (limit = 8, { rejectWithValue }) => {
+  try {
+    const { products } = await withSales(await productService.listFeatured(limit));
+    return products;
+  } catch (error) {
+    return rejectWithValue(AppwriteClient.toMessage(error));
+  }
+});
+
+export const fetchOnSale = createAsyncThunk("products/fetchOnSale", async (limit = 8, { rejectWithValue }) => {
+  try {
+    // checks up to 100 products for a running discount
+    const { items } = await productService.list({ limit: 100 });
+    const { products } = await withSales(items);
+    return products.filter((p) => p.onSale).slice(0, limit);
+  } catch (error) {
+    return rejectWithValue(AppwriteClient.toMessage(error));
+  }
+});
+
+export const fetchActiveSales = createAsyncThunk("products/fetchSales", async (_, { rejectWithValue }) => {
+  try {
+    return await saleService.listActive();
+  } catch (error) {
+    return rejectWithValue(AppwriteClient.toMessage(error));
+  }
+});
+
+const initialState = {
+  list: { items: [], total: 0, page: 1, pages: 1, params: {}, status: "idle", error: null },
+  bySlug: {}, // slug -> product
+  related: {}, // slug -> product[]
+  detail: { status: "idle", error: null, product: null },
+  featured: { items: [], status: "idle", error: null },
+  sales: { items: [], status: "idle", error: null },
+  onSale: { items: [], status: "idle", error: null },
+};
+
+const productsSlice = createSlice({
+  name: "products",
+  initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchProducts.pending, (state, action) => {
+        state.list.status = "loading";
+        state.list.error = null;
+        state.list.params = action.meta.arg ?? {};
+      })
+      .addCase(fetchProducts.fulfilled, (state, { payload }) => {
+        state.list = { ...state.list, ...payload, status: "succeeded" };
+        delete state.list.sales;
+        state.sales.items = payload.sales;
+        state.sales.status = "succeeded";
+        payload.items.forEach((p) => (state.bySlug[p.slug] = p));
+      })
+      .addCase(fetchProducts.rejected, (state, action) => {
+        state.list.status = "failed";
+        state.list.error = action.payload ?? action.error.message;
+      })
+
+      .addCase(fetchProductBySlug.pending, (state) => {
+        state.detail = { status: "loading", error: null, product: null };
+      })
+      .addCase(fetchProductBySlug.fulfilled, (state, { payload }) => {
+        state.detail = { status: "succeeded", error: null, product: payload.product };
+        state.bySlug[payload.product.slug] = payload.product;
+        state.related[payload.product.slug] = payload.related;
+      })
+      .addCase(fetchProductBySlug.rejected, (state, action) => {
+        state.detail = { status: "failed", error: action.payload ?? action.error.message, product: null };
+      })
+
+      .addCase(fetchProductById.pending, (state) => {
+        state.detail = { status: "loading", error: null, product: null };
+      })
+      .addCase(fetchProductById.fulfilled, (state, { payload }) => {
+        state.detail = { status: "succeeded", error: null, product: payload.product };
+        state.bySlug[payload.product.slug] = payload.product;
+        state.related[payload.product.slug] = payload.related;
+      })
+      .addCase(fetchProductById.rejected, (state, action) => {
+        state.detail = { status: "failed", error: action.payload ?? action.error.message, product: null };
+      })
+
+      .addCase(fetchFeatured.pending, (state) => {
+        state.featured.status = "loading";
+        state.featured.error = null;
+      })
+      .addCase(fetchFeatured.fulfilled, (state, { payload }) => {
+        state.featured = { items: payload, status: "succeeded", error: null };
+      })
+      .addCase(fetchFeatured.rejected, (state, action) => {
+        state.featured.status = "failed";
+        state.featured.error = action.payload ?? action.error.message;
+      })
+
+      .addCase(fetchOnSale.pending, (state) => {
+        state.onSale.status = "loading";
+        state.onSale.error = null;
+      })
+      .addCase(fetchOnSale.fulfilled, (state, { payload }) => {
+        state.onSale = { items: payload, status: "succeeded", error: null };
+      })
+      .addCase(fetchOnSale.rejected, (state, action) => {
+        state.onSale.status = "failed";
+        state.onSale.error = action.payload ?? action.error.message;
+      })
+
+      .addCase(fetchActiveSales.pending, (state) => {
+        state.sales.status = "loading";
+      })
+      .addCase(fetchActiveSales.fulfilled, (state, { payload }) => {
+        state.sales = { items: payload, status: "succeeded", error: null };
+      })
+      .addCase(fetchActiveSales.rejected, (state, action) => {
+        state.sales.status = "failed";
+        state.sales.error = action.payload ?? action.error.message;
+      });
+  },
+});
+
+export const selectProductList = (state) => state.products.list;
+export const selectProductBySlug = (slug) => (state) => state.products.bySlug[slug] ?? null;
+export const selectRelated = (slug) => (state) => state.products.related[slug] ?? [];
+export const selectProductDetail = (state) => state.products.detail;
+export const selectFeatured = (state) => state.products.featured;
+export const selectOnSale = (state) => state.products.onSale;
+export const selectActiveSales = (state) => state.products.sales.items;
+
+export default productsSlice.reducer;

@@ -1,7 +1,11 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import AccountLayout from "./layouts/AccountLayout";
+import DocumentTitle from "./layouts/DocumentTitle";
+import SiteLayout from "./layouts/SiteLayout";
 import AllProducts from "./pages/shop/AllProducts";
+import Products from "./pages/shop/Products";
 import Contact from "./pages/static/Contact";
+import Components from "./pages/static/Components";
 import Disclaimer from "./pages/static/Disclaimer";
 import FAQs from "./pages/static/FAQs";
 import Home from "./pages/static/Home";
@@ -17,28 +21,137 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path={paths.home} element={<Home />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/faq" element={<FAQs />} />
-        <Route path="/faqs" element={<FAQs />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/disclaimer" element={<Disclaimer />} />
-        <Route path="/terms" element={<TermsAndConditions />} />
-        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-        <Route path={paths.allProducts} element={<AllProducts />} />
-        {paths.productRedirects.map((path) => (
+        <Route element={<SiteLayout />}>
           <Route
-            key={path}
-            path={path}
-            element={<Navigate to={paths.allProducts} replace />}
+            path={paths.home}
+            element={
+              <DocumentTitle title="Coming Soon">
+                <Home />
+              </DocumentTitle>
+            }
           />
-        ))}
+          <Route
+            path="/p/privacy"
+            element={
+              <DocumentTitle title="Privacy Policy">
+                <Privacy />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path="/p/faq"
+            element={
+              <DocumentTitle title="FAQs">
+                <FAQs />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path="/p/faqs"
+            element={
+              <DocumentTitle title="FAQs">
+                <FAQs />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path="/p/contact"
+            element={
+              <DocumentTitle title="Contact Us">
+                <Contact />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path="/p/disclaimer"
+            element={
+              <DocumentTitle title="Disclaimer">
+                <Disclaimer />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path="/p/terms"
+            element={
+              <DocumentTitle title="Terms and Conditions">
+                <TermsAndConditions />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path="/p/terms-and-conditions"
+            element={
+              <DocumentTitle title="Terms and Conditions">
+                <TermsAndConditions />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path="/p/components"
+            element={
+              <DocumentTitle title="Components">
+                <Components />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path={paths.allProducts}
+            element={
+              <DocumentTitle title="All Products">
+                <AllProducts />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path={paths.productDetail}
+            element={
+              <DocumentTitle title="Product">
+                <Products />
+              </DocumentTitle>
+            }
+          />
+          {paths.productRedirects.map((path) => (
+            <Route
+              key={path}
+              path={path}
+              element={<Navigate to={paths.allProducts} replace />}
+            />
+          ))}
+        </Route>
 
         <Route element={<AccountLayout />}>
-          <Route path={paths.profile} element={<Profile />} />
-          <Route path={paths.settings} element={<Settings />} />
-          <Route path={paths.cart} element={<Cart />} />
-          <Route path={paths.wishlist} element={<Wishlist />} />
+          <Route
+            path={paths.profile}
+            element={
+              <DocumentTitle title="Profile">
+                <Profile />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path={paths.settings}
+            element={
+              <DocumentTitle title="Settings">
+                <Settings />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path={paths.cart}
+            element={
+              <DocumentTitle title="Cart">
+                <Cart />
+              </DocumentTitle>
+            }
+          />
+          <Route
+            path={paths.wishlist}
+            element={
+              <DocumentTitle title="Wishlist">
+                <Wishlist />
+              </DocumentTitle>
+            }
+          />
         </Route>
 
         <Route

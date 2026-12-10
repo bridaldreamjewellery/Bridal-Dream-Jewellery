@@ -1,6 +1,8 @@
 const paths = {
   home: "/",
-  allProducts: "/shop/products",
+  allProducts: "/products",
+  productDetail: "/:productId",
+  productDetailHref: (productId) => `/${encodeURIComponent(productId)}`,
   productRedirects: [
     "/shop",
     "/shop/*",
