@@ -1,144 +1,84 @@
 @import "tailwindcss";
 
-/* ==========================================================================
-   INDEX.CSS for the Bridal Dream website
+/* Bridal Dream theme: clean, calm, one font (Inter), one accent (rose plum).
+   Rules for using it are in websiteGuide.txt, section 10. */
 
-   Palette: black, charcoal and smoke gray with champagne gold and silver (dark, default)
-            smoke white, soft gray and graphite with antique gold and silver (light)
-            Neutrals are true or cool grays. One ruby red is used as a small jewel accent only.
-   Fonts:   Barlow Condensed (tall headline) + Cormorant Garamond (elegant
-            brand name, tagline, numbers) + Inter (small body text)
-
-   CONTENTS
-     1. Dark-mode switch
-     2. Fonts (self-hosted, files in public/fonts)
-     3. Theme variables: LIGHT
-     4. Theme variables: DARK
-     5. Tailwind mapping + animations
-     6. Base styles (page can never scroll)
-     7. Coming soon helpers
-   ========================================================================== */
-
-/* ---------- 1. Dark mode works with <html class="dark"> or <html data-theme="dark"> ---------- */
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
-/* ---------- 2. Fonts ----------
-   Put these files in public/fonts:
-     BarlowCondensed-SemiBold.ttf            (you already have it)
-     BarlowCondensed-Bold.ttf                (you already have it)
-     Inter-VariableFont_opsz,wght.ttf        (you already have it)
-     CormorantGaramond-Variable.ttf          (new)
-     CormorantGaramond-Italic-Variable.ttf   (new) */
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("/fonts/BarlowCondensed-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("/fonts/CormorantGaramond-Variable.ttf") format("truetype");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("/fonts/CormorantGaramond-Italic-Variable.ttf") format("truetype");
-  font-weight: 300 700;
-  font-style: italic;
-  font-display: swap;
-}
 @font-face {
   font-family: "Inter";
   src: url("/fonts/Inter-VariableFont_opsz\,wght.ttf") format("truetype");
   font-weight: 100 900;
-  font-style: normal;
   font-display: swap;
 }
 
-/* ---------- 3. LIGHT: smoke white, graphite, antique gold, silver ---------- */
-:root {
-  color-scheme: light;
-
-  --bg: #f5f5f6;
-  --surface: #ececee;
-  --surface-alt: #e0e0e3;
-  --border: #cfd0d5;
-  --text: #121214;
-  --text-muted: #585b63;
-
-  /* Buttons and highlights are graphite; the gold lives in --thread */
-  --accent: #1d1e22;
-  --accent-hover: #000000;
-  --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--bg));
-  --on-accent: #ffffff;
-  --link: var(--accent);
-
-  --thread: #a98a3d; /* decorative gold: frame, gem, dividers */
-  --silver: #8b8f98; /* decorative silver: secondary lines and details */
-  --ruby: #a8102e; /* ruby jewel accent: small touches only */
-  --ruby-deep: #6f0a1c; /* the dark heart of the ruby */
-
-  /* Gilded headline gradient: graphite, gold, silver */
-  --gold-a: #34353a;
-  --gold-b: #b8933a;
-  --gold-c: #8b8f98;
-
-  --success: #2f7d4f;
-  --warning: #9a7420;
-  --error: #c0392b;
-
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --card-shadow: rgba(0, 0, 0, 0.08);
-  --overlay: rgba(0, 0, 0, 0.45);
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
 }
 
-/* ---------- 4. DARK (default): black, charcoal, smoke gray, champagne gold, silver ---------- */
+/* Light (default) */
+:root {
+  color-scheme: light;
+  --bg: #fcfaf9;
+  --surface: #ffffff;
+  --surface-alt: #f5f0ee;
+  --border: #e8e0de;
+  --text: #2a2325;
+  --text-muted: #6e6265;
+  --accent: #8e4a5b;
+  --accent-hover: #743a49;
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  --on-accent: #ffffff;
+  --link: var(--accent);
+  --thread: #c9aaa5;
+  --silver: #a59a9c;
+  --ruby: var(--accent);
+  --ruby-deep: var(--accent-hover);
+  --gold-a: var(--text);
+  --gold-b: var(--accent);
+  --gold-c: var(--text-muted);
+  --success: #2f7450;
+  --warning: #8a6416;
+  --error: #b3362b;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  --card-shadow: rgb(0 0 0 / 0.08);
+  --overlay: rgb(30 20 22 / 0.45);
+}
+
+/* Dark */
 :root[data-theme="dark"],
 .dark {
   color-scheme: dark;
-
-  --bg: #0b0b0c;
-  --surface: #131315;
-  --surface-alt: #1c1c1f;
-  --border: #2d2d32;
-  --text: #f3f3f4;
-  --text-muted: #a3a5ac;
-
-  --accent: #d6b86c;
-  --accent-hover: #e8d08e;
-  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--bg));
-  --on-accent: #0b0b0c;
+  --bg: #171314;
+  --surface: #1f1a1b;
+  --surface-alt: #292223;
+  --border: #3a3133;
+  --text: #f5efee;
+  --text-muted: #b8acae;
+  --accent: #dda0b0;
+  --accent-hover: #e8b8c4;
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  --on-accent: #24161a;
   --link: var(--accent);
-
-  --thread: #b99b52;
-  --silver: #c3c6cc;
-  --ruby: #d92d4c; /* brighter in dark mode so it glows on black */
-  --ruby-deep: #8f0f27;
-
-  --gold-a: #b99b52;
-  --gold-b: #f3e3b0;
-  --gold-c: #c3c6cc;
-
-  --success: #5fb882;
-  --warning: #d9a848;
-  --error: #e0594a;
-
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --card-shadow: rgba(0, 0, 0, 0.5);
-  --overlay: rgba(0, 0, 0, 0.7);
+  --thread: #80646a;
+  --silver: #8d8284;
+  --ruby: var(--accent);
+  --ruby-deep: var(--accent-hover);
+  --gold-a: var(--text);
+  --gold-b: var(--accent);
+  --gold-c: var(--text-muted);
+  --success: #6fbf90;
+  --warning: #dcae55;
+  --error: #ea7a6e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  --card-shadow: rgb(0 0 0 / 0.08);
+  --overlay: rgb(0 0 0 / 0.7);
 }
 
-/* ---------- 5. Tailwind mapping + animations ---------- */
+/* Tailwind names */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -163,231 +103,50 @@
 }
 
 @theme {
-  /* Tall font: the big "Coming soon" headline */
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  /* Elegant serif: brand name, tagline, phone numbers */
-  --font-heading: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  /* LOADER (plays first) */
-  --animate-draw: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
-  --animate-name: name-in 1.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
-  --animate-progress: progress 2.3s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
-
-  /* PAGE ENTRANCE (plays as the loader curtains open) */
-  --animate-unveil: unveil 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both;
-  --animate-fade: fade-in 1.2s ease 1.2s both;
-  --animate-shimmer: shimmer 10s linear 2.2s infinite;
-
-  @keyframes draw {
-    from { stroke-dashoffset: 1; opacity: 0.4; }
-    to { stroke-dashoffset: 0; opacity: 1; }
-  }
-  @keyframes name-in {
-    from { opacity: 0; letter-spacing: 0.55em; }
-    to { opacity: 1; letter-spacing: 0.24em; }
-  }
-  @keyframes progress {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-  @keyframes unveil {
-    from { opacity: 0; filter: blur(10px); transform: translateY(16px) scale(0.98); }
-    to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
-  }
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes shimmer {
-    from { background-position: 0% 0; }
-    to { background-position: 200% 0; }
-  }
+  --font-script: "Great Vibes", cursive;
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
-/* ---------- 6. Base styles ----------
-   The page is one fixed screen. It cannot scroll, bounce or pull to refresh. */
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
-  html,
-  body,
-  #root {
-    margin: 0;
-    height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
   body {
-    position: fixed;
-    inset: 0;
-    width: 100%;
+    margin: 0;
+    min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
   a {
     color: var(--link);
     text-decoration: none;
   }
-
   ::selection {
     background: var(--accent-soft);
-    color: var(--text);
   }
-
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
   }
-
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
-      animation-delay: 0s !important;
       transition-duration: 0.01ms !important;
-      transition-delay: 0s !important;
     }
-  }
-}
-
-/* ---------- 7. Coming soon helpers ---------- */
-
-/* Spotlight behind the headline: a gold pool, a soft beam falling from the top
-   and a silver wash below. This is what gives the page its candle-lit luxury feel. */
-.bd-glow {
-  background:
-    radial-gradient(
-      60% 46% at 50% 46%,
-      color-mix(in srgb, var(--gold-b) 20%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--gold-b) 9%, transparent),
-      transparent 38%
-    ),
-    radial-gradient(
-      34% 26% at 50% 68%,
-      color-mix(in srgb, var(--ruby) 11%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      90% 60% at 50% 112%,
-      color-mix(in srgb, var(--silver) 10%, transparent),
-      transparent 70%
-    );
-}
-
-/* Gilded text: a slow band of light passes across the letters (gold into silver) */
-.gold-text {
-  background-image: linear-gradient(
-    100deg,
-    var(--gold-a) 0%,
-    var(--gold-b) 25%,
-    var(--gold-a) 50%,
-    var(--gold-c) 75%,
-    var(--gold-a) 100%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Gem outline is drawn with a stroke animation (paths use pathLength="1") */
-.gem path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-/* Landscape phones and very short windows: keep everything on one screen */
-@media (max-height: 640px) {
-  .short-hide-gem {
-    display: none;
-  }
-}
-@media (max-height: 500px) {
-  .short-hide {
-    display: none;
-  }
-}
-
-/* ---------- 8. Luxury touches for the coming soon page ---------- */
-
-/* A soft golden halo around the gilded headline.
-   It lives on a wrapper because the headline itself animates its own filter. */
-.gold-halo {
-  filter: drop-shadow(0 0 32px color-mix(in srgb, var(--gold-b) 24%, transparent));
-}
-
-/* Four-point sparkles that fade in and out */
-.sparkle {
-  animation: sparkle 4s ease-in-out infinite both;
-}
-@keyframes sparkle {
-  0%, 100% { opacity: 0.08; transform: scale(0.55) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1) rotate(45deg); }
-}
-
-/* Gold hairline with a diamond in the middle */
-.gold-rule {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--thread) 30%,
-    var(--gold-b) 50%,
-    var(--thread) 70%,
-    transparent
-  );
-}
-
-/* The ruby: a faceted red jewel set in gold that glows like a heartbeat */
-.ruby-gem {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--ruby) 55%, white) 0%,
-    var(--ruby) 45%,
-    var(--ruby-deep) 100%
-  );
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--gold-b) 75%, transparent),
-    0 0 8px color-mix(in srgb, var(--ruby) 45%, transparent);
-  animation: ruby-beat 3.4s ease-in-out infinite;
-}
-@keyframes ruby-beat {
-  0%, 40%, 100% {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--gold-b) 75%, transparent),
-      0 0 8px color-mix(in srgb, var(--ruby) 40%, transparent);
-  }
-  10% {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--gold-b) 90%, transparent),
-      0 0 20px 3px color-mix(in srgb, var(--ruby) 85%, transparent);
-  }
-  22% {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--gold-b) 75%, transparent),
-      0 0 10px color-mix(in srgb, var(--ruby) 50%, transparent);
-  }
-  30% {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--gold-b) 85%, transparent),
-      0 0 16px 2px color-mix(in srgb, var(--ruby) 70%, transparent);
   }
 }

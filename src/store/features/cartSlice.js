@@ -52,8 +52,9 @@ const cartSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(placeOrder.fulfilled, (state) => {
-      state.items = [];
+    // "Buy now" orders pass their own lines and must not empty the cart
+    builder.addCase(placeOrder.fulfilled, (state, action) => {
+      if (!action.meta.arg?.lines) state.items = [];
     });
   },
 });

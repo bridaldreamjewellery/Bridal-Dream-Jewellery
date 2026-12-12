@@ -5,8 +5,41 @@ Current project tree. Empty directories, environment secrets, dependencies,
 generated build output, and Git metadata are excluded.
 
 |-- bridalDreamJewellery
+|   |-- delete
+|   |   \-- shop
+|   |       |-- AllProductsBanner.jsx
+|   |       |-- CardParts.jsx
+|   |       |-- CardShared.jsx
+|   |       |-- CategoryNav.jsx
+|   |       |-- CustomOrderDrawer.jsx
+|   |       |-- DesignChooser.jsx
+|   |       |-- DesignPicker.jsx
+|   |       |-- DiscountedProductCard.jsx
+|   |       |-- FilterDrawer.jsx
+|   |       |-- ProductFilters.jsx
+|   |       |-- Showcase.jsx
+|   |       |-- index.js
+|   |       |-- shopFilters.js
+|   |       |-- shopMeta.js
+|   |       \-- pages
+|   |           |-- AllProducts.jsx
+|   |           |-- CustomizeCheckout.jsx
+|   |           |-- Product.jsx
+|   |           |-- ProductCheckoutDrawer.jsx
+|   |           \-- index.js
 |   |-- env
 |   |   \-- var.js
+|   |-- functions
+|   |   |-- decrease-stock
+|   |   |   |-- src
+|   |   |   |   \-- main.js
+|   |   |   |-- package.json
+|   |   |   |-- README.md
+|   |   |   \-- decrease-stock.tar.gz
+|   |   \-- notify-order
+|   |       |-- src
+|   |       |   \-- main.js
+|   |       \-- package.json
 |   |-- public
 |   |   \-- fonts
 |   |       |-- BarlowCondensed-Bold.ttf
@@ -25,8 +58,15 @@ generated build output, and Git metadata are excluded.
 |   |   |   |   |-- CardParts.jsx
 |   |   |   |   |-- CardSkeleton.jsx
 |   |   |   |   |-- Cards.module.css
+|   |   |   |   |-- CheckoutDrawer.jsx
+|   |   |   |   |-- ColorSheet.jsx
 |   |   |   |   |-- FeaturedCard.jsx
-|   |   |   |   \-- ProductCard.jsx
+|   |   |   |   |-- ImagePreview.jsx
+|   |   |   |   |-- ProductCard.jsx
+|   |   |   |   |-- ProductRow.jsx
+|   |   |   |   |-- ShopCard.jsx
+|   |   |   |   |-- useProductCardActions.js
+|   |   |   |   \-- useSheet.js
 |   |   |   |-- structure
 |   |   |   |   |-- Footer.jsx
 |   |   |   |   \-- Header.jsx
@@ -61,8 +101,7 @@ generated build output, and Git metadata are excluded.
 |   |   |   |-- shop
 |   |   |   |   |-- AllProducts.jsx
 |   |   |   |   |-- AllProducts.module.css
-|   |   |   |   |-- Products.jsx
-|   |   |   |   \-- Products.module.css
+|   |   |   |   \-- Products.jsx
 |   |   |   |-- static
 |   |   |   |   |-- Components.jsx
 |   |   |   |   |-- Contact.jsx
@@ -109,8 +148,31 @@ generated build output, and Git metadata are excluded.
 |   |   |       |   \-- SimpleButton.jsx
 |   |   |       |-- controls
 |   |   |       |   \-- ThemeToggle.jsx
-|   |   |       \-- inputs
-|   |   |           \-- TextInput.jsx
+|   |   |       |-- Icons
+|   |   |       |   \-- Icons.jsx
+|   |   |       |-- inputs
+|   |   |       |   |-- DatePicker.jsx
+|   |   |       |   |-- FormField.jsx
+|   |   |       |   |-- ImageUploader.jsx
+|   |   |       |   |-- inputStyles.js
+|   |   |       |   |-- SearchInput.jsx
+|   |   |       |   |-- SearchSelect.jsx
+|   |   |       |   |-- Segmented.jsx
+|   |   |       |   |-- SelectInput.jsx
+|   |   |       |   |-- SelectionGrid.jsx
+|   |   |       |   |-- SwitchField.jsx
+|   |   |       |   |-- SwitchInput.jsx
+|   |   |       |   |-- TagInput.jsx
+|   |   |       |   |-- TextInput.jsx
+|   |   |       |   |-- TimePicker.jsx
+|   |   |       |   \-- useDropdownPosition.js
+|   |   |       |-- logo
+|   |   |       |   |-- Logo.jsx
+|   |   |       |   \-- logo.svg
+|   |   |       \-- modal
+|   |   |           |-- ConfirmDialog.jsx
+|   |   |           |-- Drawer.jsx
+|   |   |           \-- Modal.jsx
 |   |   |-- App.jsx
 |   |   |-- ComingSoon.jsx
 |   |   |-- index.css

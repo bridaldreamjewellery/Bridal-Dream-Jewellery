@@ -755,5 +755,49 @@
       "encryption": false,
       "antivirus": true
     }
+  ],
+  "functions": [
+    {
+      "$id": "decrease-stock",
+      "name": "decrease-stock",
+      "runtime": "node-22",
+      "execute": [],
+      "events": [
+        "databases.6b1aa41e00191df666ec.tables.bridal_dream_orders_table.rows.*.create"
+      ],
+      "timeout": 15,
+      "enabled": true,
+      "logging": true,
+      "entrypoint": "src/main.js",
+      "commands": "npm install",
+      "scopes": [
+        "rows.read",
+        "rows.write"
+      ],
+      "path": "functions/decrease-stock"
+    },
+    {
+      "$id": "notify-order",
+      "name": "notify-order",
+      "runtime": "node-22",
+      "execute": [
+        "any"
+      ],
+      "events": [
+        "databases.6b1aa41e00191df666ec.tables.bridal_dream_orders_table.rows.*.create"
+      ],
+      "timeout": 30,
+      "enabled": true,
+      "logging": true,
+      "entrypoint": "src/main.js",
+      "commands": "npm install",
+      "scopes": [
+        "rows.read",
+        "messages.write",
+        "users.read",
+        "targets.read"
+      ],
+      "path": "functions/notify-order"
+    }
   ]
 }

@@ -8,16 +8,22 @@ const toMessage = (error) =>
     ? { message: error.message, field: error.field }
     : { message: AppwriteClient.toMessage(error), field: null };
 
-/** payload: { customer, paymentMethod }. Cart lines come from the store. */
+/**
+ * payload: { customer, paymentMethod, lines? }
+ * Without `lines` the whole cart is ordered. With `lines` ([{ productId, quantity, color }])
+ * only those are ordered ("Buy now") and the cart is left alone.
+ */
 export const placeOrder = createAsyncThunk(
   "orders/place",
-  async ({ customer, paymentMethod }, { getState, rejectWithValue }) => {
+  async ({ customer, paymentMethod, lines: directLines }, { getState, rejectWithValue }) => {
     try {
-      const lines = getState().cart.items.map((i) => ({
-        productId: i.productId,
-        quantity: i.quantity,
-        color: i.color,
-      }));
+      const lines =
+        directLines ??
+        getState().cart.items.map((i) => ({
+          productId: i.productId,
+          quantity: i.quantity,
+          color: i.color,
+        }));
       return await orderService.place({ customer, lines, paymentMethod });
     } catch (error) {
       return rejectWithValue(toMessage(error));

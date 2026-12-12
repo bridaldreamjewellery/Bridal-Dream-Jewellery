@@ -204,3 +204,46 @@ order ID.
 - npm run dev: start the Vite development server.
 - npm run build: create a production build in dist/.
 - npm run lint: run Oxlint.
+
+10. DESIGN SYSTEM
+-----------------
+
+Goal: clean, calm and easy to use, for mostly women shopping on phones.
+The jewellery is the decoration. The interface stays quiet.
+
+Colors (tokens in src/index.css; never type hex values in components)
+- bg: page. surface: cards and panels. surface-alt: image backgrounds.
+- text: main text. muted: secondary text.
+- accent (rose plum): main buttons, links, active state. Text on it: on-accent.
+- accent-soft: hover and selected background. border: all lines.
+- success, warning, error: status messages only, always with words.
+- thread, silver, ruby, gold-* are old names kept so existing files work.
+  Do not use them in new code.
+
+Font: Inter everywhere. Only exception: the Coming Soon heading uses
+Great Vibes (font-script) and Barlow Condensed Bold (font-display).
+- Page title: text-4xl sm:text-5xl font-semibold
+- Section title: text-xl or text-2xl font-semibold
+- Body: text-base. Small notes: text-sm text-muted.
+- Sentence case. No all caps, wide letter spacing or italic taglines.
+
+Spacing and shape
+- Page padding px-6; content width max-w-5xl mx-auto.
+- Gaps in steps of 4: 1, 2, 3, 4, 6, 8, 12, 16.
+- Panels and cards: rounded-2xl border border-border bg-surface.
+- Buttons and inputs: rounded-xl (rounded-lg when inside a row).
+- Tap targets at least 44px high.
+
+Components
+- Primary button: bg-accent text-on-accent hover:bg-accent-hover.
+  One per section.
+- Secondary button: border border-border hover:bg-accent-soft.
+- Product card: square photo, name, price, availability, one button.
+- Sale price: final price in text, old price muted and struck through.
+
+Do not use
+- Diamonds, gems, sparkles, shimmer, glows, gold gradients, ornamental
+  frames, loading screens or curtain animations.
+- Motion, except short color transitions on hover and focus.
+
+Photos: real shop photos, plain light background, same crop and lighting.

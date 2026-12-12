@@ -106,5 +106,26 @@ export class CartStore extends LocalStore {
   }
 }
 
+/**
+ * The customer's own details (name, phone, email, city, address), taken once at
+ * checkout and kept in this browser only. No account is created anywhere.
+ */
+export class CustomerStore extends LocalStore {
+  constructor() {
+    super("customer", null);
+  }
+
+  /** Saved details, or null when nothing has been saved yet. */
+  get() {
+    const value = this.read();
+    return value && typeof value === "object" && !Array.isArray(value) ? value : null;
+  }
+
+  save({ name, phone, email, city, address }) {
+    return this.write({ name, phone, email: email ?? "", city, address, savedAt: new Date().toISOString() });
+  }
+}
+
 export const orderHistoryStore = new OrderHistoryStore();
 export const cartStore = new CartStore();
+export const customerStore = new CustomerStore();

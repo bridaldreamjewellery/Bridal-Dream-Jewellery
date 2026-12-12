@@ -8,7 +8,7 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="google-site-verification" content="DV7o2jWtCN-thKNaMh8SsWQiMOqq0JYimtk8gjji3P0" />
-    <meta name="theme-color" content="#1a0b10" />
+    <meta name="theme-color" content="#fcfaf9" />
     <title>Bridal Dream | Artificial Jewellery in Ichhra Bazar, Lahore</title>
     <meta
       name="description"
@@ -42,17 +42,21 @@
     />
 
     <!-- Self-hosted fonts (files live in public/fonts) -->
-    <link rel="preload" href="/fonts/BarlowCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="/fonts/CormorantGaramond-Variable.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Inter-VariableFont_opsz,wght.ttf" as="font" type="font/ttf" crossorigin />
 
     <script>
-      // Luxury look is dark first. Visitors who picked a theme keep their choice.
+      // Light by default. Visitors who picked a theme keep their choice.
       try {
+        // One-time reset so an old saved "dark" choice does not override the new default
+        if (!localStorage.getItem("theme-reset-1")) {
+          localStorage.setItem("theme", "light");
+          localStorage.setItem("theme-reset-1", "1");
+        }
         var t = localStorage.getItem("theme");
-        if (t !== "light" && t !== "dark") t = "dark";
+        if (t !== "light" && t !== "dark") t = "light";
         document.documentElement.dataset.theme = t;
       } catch (e) {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = "light";
       }
     </script>
   </head>

@@ -6,7 +6,7 @@ import TableService from "./TableService";
  * products is done by an admin (label "admin") from the Appwrite console.
  */
 export class ProductService extends TableService {
-  static PAGE_SIZE = 24;
+  static PAGE_SIZE = 10;
 
   static SORTS = {
     featured: () => [Query.orderAsc("sortOrder"), Query.orderDesc("$createdAt")],

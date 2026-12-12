@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import AppwriteClient from "../../lib/appwrite/AppwriteClient";
 import { productService } from "../../lib/appwrite/product";
 import { SaleService, saleService } from "../../lib/appwrite/sale";
+import { placeOrder } from "./ordersSlice";
 
 const withSales = async (products) => {
   const sales = await saleService.listActive().catch(() => []);
@@ -68,6 +69,29 @@ export const fetchActiveSales = createAsyncThunk("products/fetchSales", async (_
   }
 });
 
+
+/**
+ * After an order, lower the stock shown on every product copy in the store so the
+ * pages update at once. Stock 0 means "not tracked", so those products are left alone.
+ * (The real stock in Appwrite is lowered by the decrease-stock function.)
+ */
+const applySoldStock = (state, orderItems) => {
+  const sold = new Map();
+  orderItems.forEach((i) => sold.set(i.productId, (sold.get(i.productId) ?? 0) + i.quantity));
+  const touch = (product) => {
+    const qty = product && sold.get(product.id);
+    if (!qty || !(product.stock > 0)) return;
+    const left = Math.max(0, product.stock - qty);
+    product.stock = left;
+    product.maxQuantity = left;
+    product.available = left > 0;
+  };
+  touch(state.detail.product);
+  [state.list.items, state.featured.items, state.onSale.items].forEach((list) => list.forEach(touch));
+  Object.values(state.bySlug).forEach(touch);
+  Object.values(state.related).forEach((list) => list.forEach(touch));
+};
+
 const initialState = {
   list: { items: [], total: 0, page: 1, pages: 1, params: {}, status: "idle", error: null },
   bySlug: {}, // slug -> product
@@ -84,6 +108,9 @@ const productsSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      .addCase(placeOrder.fulfilled, (state, { payload }) => {
+        applySoldStock(state, payload.items);
+      })
       .addCase(fetchProducts.pending, (state, action) => {
         state.list.status = "loading";
         state.list.error = null;

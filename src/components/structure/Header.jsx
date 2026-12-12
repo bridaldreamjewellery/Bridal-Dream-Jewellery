@@ -1,55 +1,33 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, NavLink } from "react-router";
+import "@fontsource/great-vibes";
 import ThemeToggle from "../../ui/custom/controls/ThemeToggle";
+import Logo from "../../ui/custom/logo/Logo";
 import paths from "../../router/path";
-import { shop } from "../../data/shop";
+import { ShopIcon, HelpIcon, ChatIcon, DocIcon, LockIcon, InfoIcon, UserIcon, BagIcon, MenuIcon, CloseIcon } from "../../ui/custom/Icons/Icons";
 
 const pages = [
-  { label: "Shop", to: paths.allProducts },
-  { label: "FAQs", to: "/p/faqs" },
-  { label: "Contact", to: "/p/contact" },
+  { label: "Shop", to: paths.allProducts, Icon: ShopIcon },
+  { label: "FAQs", to: "/p/faqs", Icon: HelpIcon },
+  { label: "Contact", to: "/p/contact", Icon: ChatIcon },
 ];
 
 const legal = [
-  { label: "Terms", to: "/p/terms" },
-  { label: "Privacy", to: "/p/privacy" },
-  { label: "Disclaimer", to: "/p/disclaimer" },
+  { label: "Terms", to: "/p/terms", Icon: DocIcon },
+  { label: "Privacy", to: "/p/privacy", Icon: LockIcon },
+  { label: "Disclaimer", to: "/p/disclaimer", Icon: InfoIcon, UserIcon, BagIcon, MenuIcon, CloseIcon },
 ];
 
 const SLIDE_MS = 300;
 
-const icon = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.5,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  className: "size-5",
-  "aria-hidden": "true",
-};
-
-const UserIcon = () => (
-  <svg {...icon}><circle cx="12" cy="8" r="4" /><path d="M4 20c1.2-4 4.2-6 8-6s6.8 2 8 6" /></svg>
-);
-const BagIcon = () => (
-  <svg {...icon}><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
-);
-const MenuIcon = () => (
-  <svg {...icon}><path d="M4 8h16M4 16h16" /></svg>
-);
-const CloseIcon = () => (
-  <svg {...icon}><path d="M6 6l12 12M18 6L6 18" /></svg>
-);
-
 const iconBtn =
-  "grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-thread/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent sm:size-10";
+  "grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-accent-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
 
-// The current page gets a small bead (diamond) under its name
+// The current page is underlined
 const desktopLink = ({ isActive }) =>
-  `relative py-2 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent after:absolute after:-bottom-0.5 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rotate-45 after:bg-thread after:transition-opacity ${
-    isActive ? "text-text after:opacity-100" : "text-muted after:opacity-0 hover:after:opacity-50"
+  `flex items-center gap-2 border-b-2 py-1 transition-colors hover:text-text ${
+    isActive ? "border-accent text-text" : "border-transparent text-muted"
   }`;
 
 /* Finds the element that actually scrolls (the page container, since the
@@ -108,8 +86,8 @@ export default function Header() {
   }, [open]);
 
   const drawerLink = ({ isActive }) =>
-    `flex items-center justify-between py-3 font-heading text-3xl font-light transition-colors after:size-2 after:rotate-45 after:bg-thread ${
-      isActive ? "text-text after:opacity-100" : "text-muted after:opacity-0 hover:text-accent"
+    `flex items-center gap-3 rounded-xl px-3 py-3 text-lg transition-colors hover:bg-accent-soft ${
+      isActive ? "bg-accent-soft font-medium text-text" : "text-muted"
     }`;
 
   /* The menu is rendered into <body> so no page animation or blur around the
@@ -137,12 +115,12 @@ export default function Header() {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className={`absolute inset-y-0 left-0 flex w-[min(20rem,86vw)] flex-col overflow-y-auto overscroll-contain rounded-r-3xl border-r border-thread/40 bg-bg px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-text shadow-[12px_0_40px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        className={`absolute inset-y-0 left-0 flex w-[min(20rem,86vw)] flex-col overflow-y-auto overscroll-contain border-r border-border bg-bg px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-text shadow-xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex h-12 flex-row-reverse items-center justify-between">
-          <span className="font-heading text-xl font-medium tracking-wide">{shop.name}</span>
+          <Logo className="text-2xl font-semibold" />
           <button
             ref={closeRef}
             type="button"
@@ -154,11 +132,12 @@ export default function Header() {
           </button>
         </div>
 
-        <nav aria-label="Main" className="mt-8">
+        <nav aria-label="Main" className="mt-6 mb-6">
           <ul>
-            {pages.map((l) => (
+            {[...pages, ...legal].map((l) => (
               <li key={l.to}>
                 <NavLink to={l.to} onClick={close} className={drawerLink}>
+                  <l.Icon />
                   {l.label}
                 </NavLink>
               </li>
@@ -166,7 +145,7 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="mt-8 rounded-2xl bg-thread/10 px-4">
+        <div className="mt-auto shrink-0 rounded-2xl border border-border px-4">
           <Link
             to={paths.profile}
             onClick={close}
@@ -181,15 +160,6 @@ export default function Header() {
           </div>
         </div>
 
-        <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-8 text-sm text-muted">
-          {legal.map((l) => (
-            <li key={l.to}>
-              <Link to={l.to} onClick={close} className="hover:text-accent">
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </aside>
     </div>
   );
@@ -198,10 +168,10 @@ export default function Header() {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur"
+        className="sticky top-0 z-30 border-b border-border bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur"
       >
         {/* phones: menu, centred name, cart. Larger screens: name, pages, icons */}
-        <div className="mx-auto grid h-16 max-w-5xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:h-20 sm:grid-cols-[1fr_auto_1fr] sm:px-6">
+        <div className="mx-auto grid h-16 max-w-5xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:grid-cols-[1fr_auto_1fr] sm:px-6">
           <button
             ref={burgerRef}
             type="button"
@@ -217,14 +187,16 @@ export default function Header() {
           <Link
             to={paths.home}
             onClick={close}
-            className="min-w-0 truncate text-center font-heading text-xl font-medium tracking-wide sm:text-left md:text-2xl"
+            aria-label="Home"
+            className="flex min-w-0 justify-center text-2xl font-semibold sm:justify-start sm:text-3xl md:text-4xl"
           >
-            {shop.name}
+            <Logo />
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm sm:flex md:gap-9" aria-label="Main">
             {pages.map((l) => (
               <NavLink key={l.to} to={l.to} className={desktopLink}>
+                <l.Icon className="size-4" />
                 {l.label}
               </NavLink>
             ))}
@@ -244,10 +216,6 @@ export default function Header() {
           </div>
         </div>
 
-        {/* the thread, with one bead at its centre */}
-        <div aria-hidden="true" className="relative h-px bg-gradient-to-r from-transparent via-thread/60 to-transparent">
-          <span className="absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-thread" />
-        </div>
       </header>
 
       {createPortal(drawer, document.body)}
