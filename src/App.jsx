@@ -24,7 +24,7 @@ function App() {
           <Route
             path={paths.home}
             element={
-              <DocumentTitle title="Coming Soon">
+              <DocumentTitle title="Artificial Jewellery in Ichhra Bazar, Lahore">
                 <Home />
               </DocumentTitle>
             }
