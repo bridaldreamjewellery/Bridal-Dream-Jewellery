@@ -2,6 +2,7 @@ import { useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useDispatch } from "react-redux";
 import { CloseIcon } from "../../ui/custom/Icons/Icons";
+import SuccessTick from "../../ui/custom/Icons/SuccessTick";
 import { OrderError, OrderService } from "../../lib/appwrite/order";
 import { customerStore } from "../../lib/local/LocalStore";
 import { shop, waLink } from "../../data/shop";
@@ -10,9 +11,8 @@ import { getProductPricing, money } from "./useProductCardActions";
 import useSheet from "./useSheet";
 
 /* "Buy now" checkout. A bottom sheet on phones, a side panel on larger screens.
-   - Saved customer details (this browser only) are used when they exist, so the
-     visitor is not asked again. "Change" lets them edit and the new details are saved.
-   - When nothing is saved yet, the details are asked once and saved after the order.
+   - Details saved in this browser fill the inputs, so the visitor can edit any of them
+     directly. The latest details are saved after each order.
    - No account is created anywhere. */
 
 const MAX_PER_LINE = 20;
@@ -27,19 +27,10 @@ const secondary = `${btn} border border-border hover:bg-accent-soft`;
 const round =
   "grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-accent-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
 
-/** Saved details are used only when they are complete and valid. */
-function loadSaved() {
+/** Fills the form with the details saved in this browser, if any. */
+function loadCustomer() {
   const stored = customerStore.get();
-  const values = stored
-    ? Object.fromEntries(Object.keys(empty).map((k) => [k, String(stored[k] ?? "")]))
-    : empty;
-  if (!stored) return { saved: null, values };
-  try {
-    OrderService.cleanCustomer(values);
-    return { saved: values, values };
-  } catch {
-    return { saved: null, values }; // incomplete: prefill the form, ask for the rest
-  }
+  return Object.fromEntries(Object.keys(empty).map((key) => [key, String(stored?.[key] ?? "")]));
 }
 
 function TextField({ label, name, value, onChange, error, optional, multiline, ...rest }) {
@@ -75,10 +66,7 @@ export default function CheckoutDrawer({ product, color: initialColor, onClose }
   const dispatch = useDispatch();
   const titleId = useId();
   const closeRef = useRef(null);
-  const [init] = useState(loadSaved);
-  const hadSaved = Boolean(init.saved);
-  const [editing, setEditing] = useState(false);
-  const [values, setValues] = useState(init.values);
+  const [values, setValues] = useState(loadCustomer);
   const [errors, setErrors] = useState({});
   const [quantity, setQuantity] = useState(1);
   const [payment, setPayment] = useState("cod");
@@ -90,7 +78,6 @@ export default function CheckoutDrawer({ product, color: initialColor, onClose }
   const [color, setColor] = useState(colors.length === 1 ? colors[0] : initialColor ?? null);
   const colourRef = useRef(null);
 
-  const showFields = !hadSaved || editing;
   const max = Math.max(0, Math.min(product.maxQuantity ?? MAX_PER_LINE, MAX_PER_LINE));
   const tracked = product.stock > 0;
   const { finalPrice, originalPrice, hasDiscount } = getProductPricing(product);
@@ -122,10 +109,9 @@ export default function CheckoutDrawer({ product, color: initialColor, onClose }
 
     let customer;
     try {
-      customer = OrderService.cleanCustomer(showFields ? values : init.saved);
+      customer = OrderService.cleanCustomer(values);
     } catch (error) {
       if (error instanceof OrderError && error.field) {
-        if (!showFields) setEditing(true);
         setErrors({ [error.field]: error.message });
         requestAnimationFrame(() => document.querySelector(`[name="${error.field}"]`)?.focus());
       } else {
@@ -143,13 +129,12 @@ export default function CheckoutDrawer({ product, color: initialColor, onClose }
           lines: [{ productId: product.id, quantity, color: color ?? null }],
         })
       ).unwrap();
-      // keep the details for next time, only when none were saved or the visitor changed them
-      if (!hadSaved || editing) customerStore.save(customer);
+      // keep the latest details for next time
+      customerStore.save(customer);
       setOrder(placed);
     } catch (error) {
       setServerError(error?.message || "We could not place your order. Please try again.");
       if (error?.field) {
-        setEditing(true);
         setErrors({ [error.field]: error.message });
       }
     } finally {
@@ -187,7 +172,8 @@ export default function CheckoutDrawer({ product, color: initialColor, onClose }
 
         {order ? (
           <div className="flex flex-col gap-4 overflow-y-auto px-5 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <p>
+            <SuccessTick />
+            <p className="text-center" role="status">
               Thank you{order.customer?.name ? `, ${order.customer.name}` : ""}. We have received your order and will
               contact you to confirm it.
             </p>
@@ -299,35 +285,14 @@ export default function CheckoutDrawer({ product, color: initialColor, onClose }
                 </section>
               )}
 
-              {/* delivery details: saved ones are not asked again */}
+              {/* delivery details: prefilled when saved, always editable */}
               <section aria-label="Delivery details" className="flex flex-col gap-3">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-semibold">Delivery details</h3>
-                  {hadSaved && !editing && (
-                    <button type="button" className="py-2 text-sm text-accent hover:underline" onClick={() => setEditing(true)}>
-                      Change
-                    </button>
-                  )}
-                </div>
-
-                {showFields ? (
-                  <>
-                    <TextField label="Full name" name="name" value={values.name} onChange={setField} error={errors.name} autoComplete="name" />
-                    <TextField label="Phone number" name="phone" value={values.phone} onChange={setField} error={errors.phone} type="tel" inputMode="tel" autoComplete="tel" placeholder="0300 1234567" />
-                    <TextField label="Email" name="email" value={values.email} onChange={setField} error={errors.email} optional type="email" autoComplete="email" />
-                    <TextField label="City" name="city" value={values.city} onChange={setField} error={errors.city} autoComplete="address-level2" />
-                    <TextField label="Full address" name="address" value={values.address} onChange={setField} error={errors.address} multiline autoComplete="street-address" />
-                  </>
-                ) : (
-                  <div className="rounded-2xl border border-border bg-surface p-4 text-sm">
-                    <p className="font-medium">{init.saved.name}</p>
-                    <p className="text-muted">{init.saved.phone}</p>
-                    {init.saved.email && <p className="text-muted">{init.saved.email}</p>}
-                    <p className="mt-1 text-muted">
-                      {init.saved.address}, {init.saved.city}
-                    </p>
-                  </div>
-                )}
+                <h3 className="font-semibold">Delivery details</h3>
+                <TextField label="Full name" name="name" value={values.name} onChange={setField} error={errors.name} autoComplete="name" />
+                <TextField label="Phone number" name="phone" value={values.phone} onChange={setField} error={errors.phone} type="tel" inputMode="tel" autoComplete="tel" placeholder="0300 1234567" />
+                <TextField label="Email" name="email" value={values.email} onChange={setField} error={errors.email} optional type="email" autoComplete="email" />
+                <TextField label="City" name="city" value={values.city} onChange={setField} error={errors.city} autoComplete="address-level2" />
+                <TextField label="Full address" name="address" value={values.address} onChange={setField} error={errors.address} multiline autoComplete="street-address" />
               </section>
 
               {/* payment */}

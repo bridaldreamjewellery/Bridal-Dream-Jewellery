@@ -3,11 +3,16 @@ import { Link, useParams } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import CheckoutDrawer from "../../components/shop/CheckoutDrawer";
 import ColorSheet from "../../components/shop/ColorSheet";
+import SaleTimer from "../../components/shop/SaleTimer";
 import ImagePreview from "../../components/shop/ImagePreview";
+import ProductGallery from "../../components/shop/ProductGallery";
+import ReadMore from "../../components/shop/ReadMore";
+import ProductRow from "../../components/shop/ProductRow";
+import ProductCard, { ProductCardSkeleton } from "../../components/shop/ProductCard";
 import { getProductPricing, money } from "../../components/shop/useProductCardActions";
 import paths from "../../router/path";
 import { addToCart, selectCartItems } from "../../store/features/cartSlice";
-import { fetchProductById, selectProductDetail } from "../../store/features/productsSlice";
+import { fetchOnSale, fetchProductById, selectOnSale, selectProductDetail } from "../../store/features/productsSlice";
 
 const page = "mx-auto max-w-5xl px-6 pt-6 pb-8";
 const grid = "mt-6 grid gap-8 md:grid-cols-2 md:gap-12";
@@ -23,6 +28,29 @@ const btnBase =
   "inline-flex h-11 items-center justify-center rounded-xl px-4 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50";
 const primary = `${btnBase} bg-accent text-on-accent hover:bg-accent-hover`;
 const secondary = `${btnBase} border border-border hover:bg-accent-soft`;
+
+const HEADER_OFFSET = 80; // height of the site header, in px
+
+/* Sticky position for one column. A short column stays under the header; a column
+   taller than the screen scrolls until its end shows, then stays there. */
+function useStickyTop() {
+  const [node, setNode] = useState(null);
+  const [top, setTop] = useState(HEADER_OFFSET);
+
+  useEffect(() => {
+    if (!node) return undefined;
+    const update = () => setTop(Math.min(HEADER_OFFSET, window.innerHeight - node.offsetHeight - 24));
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [node]);
+
+  return [setNode, top];
+}
 
 function Breadcrumbs({ items }) {
   return (
@@ -55,9 +83,11 @@ function PurchaseBox({ price, available, atLimit, added, onAdd, onBuy }) {
   const { finalPrice, originalPrice, hasDiscount, badge } = price;
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 tabular-nums">
-        <span className="text-xl font-semibold md:text-2xl">{money(finalPrice)}</span>
-        {hasDiscount && <del className="text-sm text-muted">{money(originalPrice)}</del>}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 tabular-nums">
+        <span className="flex gap-1.5 items-baseline">
+          <span className="text-xl font-semibold md:text-2xl">{money(finalPrice)}</span>
+          {hasDiscount && <del className="text-sm text-muted">{money(originalPrice)}</del>}
+        </span>
         {hasDiscount && <span className="rounded-lg bg-accent-soft px-2 py-0.5 text-sm text-text">{badge}</span>}
       </div>
       <button type="button" className={`${primary} w-full`} disabled={!available} onClick={onBuy}>
@@ -135,6 +165,19 @@ export default function Products() {
   const [colorOpen, setColorOpen] = useState(false);
   const [added, setAdded] = useState(false);
   const mainImageRef = useRef(null);
+  const onSale = useSelector(selectOnSale);
+  const relatedItems = useSelector((state) => state.products.related[detail.product?.slug]);
+  const [imageColumnRef, imageTop] = useStickyTop();
+  const [infoColumnRef, infoTop] = useStickyTop();
+
+  useEffect(() => {
+    dispatch(fetchOnSale(100));
+  }, [dispatch]);
+
+  // opening a product from the rows below starts at the top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [productId]);
 
   useEffect(() => {
     const request = dispatch(fetchProductById(productId));
@@ -172,6 +215,8 @@ export default function Products() {
   };
   // "Buy now" opens the checkout form (the colour is chosen there); the cart is not touched
   const handleBuyNow = () => setCheckoutOpen(true);
+  // the sale just ended: load the product again so the normal price shows
+  const handleSaleEnd = () => dispatch(fetchProductById(productId));
 
   // An aborted request (React re-runs the effect in development) is not an
   // error the visitor should see: keep showing the skeleton instead.
@@ -201,6 +246,11 @@ export default function Products() {
       onBuy={handleBuyNow}
     />
   );
+  const similar = (relatedItems ?? [])
+    .filter((p) => p.id !== product.id && p.category === product.category)
+    .slice(0, 8);
+  const deals = onSale.items.filter((p) => p.id !== product.id).slice(0, 8);
+  const dealsLoading = onSale.status === "idle" || onSale.status === "loading";
   const crumbs = [
     { label: "Home", to: paths.home },
     { label: "Shop", to: paths.allProducts },
@@ -213,46 +263,25 @@ export default function Products() {
       <div className={page}>
         <Breadcrumbs items={crumbs} />
 
-        <article className={grid}>
-          <div>
-            <button
-              ref={mainImageRef}
-              type="button"
-              disabled={!image}
-              onClick={() => setPreviewOpen(true)}
-              aria-label={image ? `Open preview of ${product.name}` : undefined}
-              className="relative grid aspect-square w-full cursor-zoom-in place-items-center overflow-hidden rounded-2xl border border-border bg-surface-alt text-muted focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-default"
-            >
-              {image ? (
-                <img src={image} alt={product.name} className="absolute inset-0 size-full object-cover" />
-              ) : (
-                <span>No image yet</span>
-              )}
-            </button>
-
-            {images.length > 1 && (
-              <div className="mt-3 flex gap-3 overflow-x-auto pb-1" aria-label="Product images">
-                {images.map((url, index) => (
-                  <button
-                    key={url}
-                    type="button"
-                    onClick={() => setSelectedImage(url)}
-                    aria-label={`View image ${index + 1} of ${product.name}`}
-                    aria-pressed={url === image}
-                    className={`size-16 shrink-0 overflow-hidden rounded-xl border-2 bg-surface-alt transition-colors sm:size-20 ${
-                      url === image ? "border-accent" : "border-transparent hover:border-border"
-                    }`}
-                  >
-                    <img src={url} alt="" className="size-full object-cover" />
-                  </button>
-                ))}
-              </div>
-            )}
+        <article key={product.id} className={grid}>
+          <div ref={imageColumnRef} style={{ top: imageTop }} className="min-w-0 md:sticky md:self-start">
+            <ProductGallery
+              images={images}
+              image={image}
+              alt={product.name}
+              onSelect={setSelectedImage}
+              onOpen={() => setPreviewOpen(true)}
+              mainRef={mainImageRef}
+            />
           </div>
 
-          <div className="flex flex-col items-start gap-4">
+          <div ref={infoColumnRef} style={{ top: infoTop }} className="flex min-w-0 flex-col items-start gap-4 md:sticky md:self-start">
             {product.category && <p className="text-sm text-muted capitalize">{product.category}</p>}
             <h1 className="text-3xl font-semibold sm:text-4xl">{product.name}</h1>
+
+            {product.onSale && product.saleEndsAt && (
+              <SaleTimer key={product.saleEndsAt} endsAt={product.saleEndsAt} onEnd={handleSaleEnd} />
+            )}
 
             {/* large screens: the buy box sits here, above the details */}
             <div className="hidden w-full rounded-2xl border border-border bg-surface p-4 md:block">
@@ -260,7 +289,9 @@ export default function Products() {
             </div>
 
             {product.description && (
-              <p className="leading-7 whitespace-pre-line text-muted">{product.description}</p>
+              <ReadMore collapsedHeight={112}>
+                <p className="leading-7 whitespace-pre-line text-muted">{product.description}</p>
+              </ReadMore>
             )}
 
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
@@ -278,9 +309,33 @@ export default function Products() {
               </dd>
             </dl>
 
-            {product.tags?.length > 0 && <p className="text-sm text-muted">{product.tags.join(" · ")}</p>}
+            {product.tags?.length > 0 && (
+              <ReadMore collapsedHeight={72}>
+                <ul className="flex flex-wrap gap-2" aria-label="Tags">
+                  {product.tags.map((tag) => (
+                    <li key={tag} className="flex h-8 items-center rounded-full border border-border px-3 text-sm text-muted">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </ReadMore>
+            )}
           </div>
         </article>
+
+        {similar.length > 0 && (
+          <ProductRow className="mt-12" title="More like this" count={similar.length} busy={false}>
+            {similar.map((p) => <ProductCard key={p.id} product={p} />)}
+          </ProductRow>
+        )}
+
+        {(dealsLoading || deals.length > 0) && (
+          <ProductRow className="mt-10" title="On sale" count={deals.length} busy={dealsLoading}>
+            {dealsLoading
+              ? Array.from({ length: 4 }, (_, i) => <ProductCardSkeleton key={i} />)
+              : deals.map((p) => <ProductCard key={p.id} product={p} />)}
+          </ProductRow>
+        )}
       </div>
 
       {/* phones: fixed to the bottom edge, stops above the footer */}

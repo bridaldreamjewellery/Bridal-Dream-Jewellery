@@ -28,7 +28,7 @@ Current routes include:
 - /products: All Products page.
 - /p/privacy, /p/faqs, /p/contact, /p/disclaimer, /p/terms: information pages.
 - /p/components: UI component showcase.
-- /user/profile, /user/settings, /user/cart, /user/wishlist: account pages.
+- /user/profile, /user/settings, /user/cart: account pages.
 
 Some older shop and product paths redirect to /products. The product detail
 page is not implemented yet.

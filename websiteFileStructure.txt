@@ -4,105 +4,135 @@ Root: bridalDreamJewellery/
 Current project tree. Empty directories, environment secrets, dependencies,
 generated build output, and Git metadata are excluded.
 
-|-- bridalDreamJewellery
-|   |-- delete
-|   |   \-- shop
-|   |       |-- AllProductsBanner.jsx
-|   |       |-- CardParts.jsx
-|   |       |-- CardShared.jsx
-|   |       |-- CategoryNav.jsx
-|   |       |-- CustomOrderDrawer.jsx
-|   |       |-- DesignChooser.jsx
-|   |       |-- DesignPicker.jsx
-|   |       |-- DiscountedProductCard.jsx
-|   |       |-- FilterDrawer.jsx
-|   |       |-- ProductFilters.jsx
-|   |       |-- Showcase.jsx
-|   |       |-- index.js
-|   |       |-- shopFilters.js
-|   |       |-- shopMeta.js
-|   |       \-- pages
-|   |           |-- AllProducts.jsx
-|   |           |-- CustomizeCheckout.jsx
-|   |           |-- Product.jsx
-|   |           |-- ProductCheckoutDrawer.jsx
-|   |           \-- index.js
-|   |-- env
-|   |   \-- var.js
-|   |-- functions
-|   |   |-- decrease-stock
-|   |   |   |-- src
-|   |   |   |   \-- main.js
+|-- bridalDreamJewellery/
+|   |-- .env.sample
+|   |-- .gitignore
+|   |-- .oxlintrc.json
+|   |-- appwrite.config.json
+|   |-- delete/
+|   |   |-- shop/
+|   |   |   |-- AllProductsBanner.jsx
+|   |   |   |-- CardParts.jsx
+|   |   |   |-- CardShared.jsx
+|   |   |   |-- CategoryNav.jsx
+|   |   |   |-- CustomOrderDrawer.jsx
+|   |   |   |-- DesignChooser.jsx
+|   |   |   |-- DesignPicker.jsx
+|   |   |   |-- DiscountedProductCard.jsx
+|   |   |   |-- FilterDrawer.jsx
+|   |   |   |-- index.js
+|   |   |   |-- pages/
+|   |   |   |   |-- AllProducts.jsx
+|   |   |   |   |-- CustomizeCheckout.jsx
+|   |   |   |   |-- index.js
+|   |   |   |   |-- Product.jsx
+|   |   |   |   |-- ProductCheckoutDrawer.jsx
+|   |   |   |-- ProductFilters.jsx
+|   |   |   |-- shopFilters.js
+|   |   |   |-- shopMeta.js
+|   |   |   |-- Showcase.jsx
+|   |-- env/
+|   |   |-- var.js
+|   |-- functions/
+|   |   |-- decrease-stock/
 |   |   |   |-- package.json
 |   |   |   |-- README.md
-|   |   |   \-- decrease-stock.tar.gz
-|   |   \-- notify-order
-|   |       |-- src
-|   |       |   \-- main.js
-|   |       \-- package.json
-|   |-- public
-|   |   \-- fonts
-|   |       |-- BarlowCondensed-Bold.ttf
-|   |       |-- BarlowCondensed-SemiBold.ttf
-|   |       |-- CormorantGaramond-Italic-Variable.ttf
-|   |       |-- CormorantGaramond-Variable.ttf
-|   |       |-- Inter-VariableFont_opsz,wght.ttf
-|   |       |-- OFL.txt
-|   |       \-- SpaceGrotesk-VariableFont_wght.ttf
-|   |-- src
-|   |   |-- components
-|   |   |   |-- home
+|   |   |   |-- src/
+|   |   |   |   |-- main.js
+|   |   |-- notify-order/
+|   |   |   |-- package.json
+|   |   |   |-- src/
+|   |   |   |   |-- main.js
+|   |-- index.html
+|   |-- package-lock.json
+|   |-- package.json
+|   |-- public/
+|   |   |-- favicon.ico
+|   |   |-- fonts/
+|   |   |   |-- BarlowCondensed-Bold.ttf
+|   |   |   |-- BarlowCondensed-SemiBold.ttf
+|   |   |   |-- CormorantGaramond-Italic-Variable.ttf
+|   |   |   |-- CormorantGaramond-Variable.ttf
+|   |   |   |-- Inter-VariableFont_opsz,wght.ttf
+|   |   |   |-- OFL.txt
+|   |   |   |-- SpaceGrotesk-VariableFont_wght.ttf
+|   |   |-- hero-images/
+|   |   |   |-- 01_Bracelet_Price_850.jpg
+|   |   |   |-- 02_Har_Price_3450.jpg
+|   |   |   |-- 03_Har_Set_Price_4650.jpg
+|   |   |   |-- 04_Indian_Kundan_Set_Price_3500.jpg
+|   |   |   |-- 05_Mala_Price_1500.jpg
+|   |-- README.md
+|   |-- src/
+|   |   |-- App.jsx
+|   |   |-- ComingSoon.jsx
+|   |   |-- components/
+|   |   |   |-- home/
+|   |   |   |   |-- Faqs.jsx
 |   |   |   |   |-- FeaturedProducts.jsx
-|   |   |   |   \-- HeroSection.jsx
-|   |   |   |-- shop
+|   |   |   |   |-- HandwrittenLogo.jsx
+|   |   |   |   |-- HeroSection.jsx
+|   |   |   |   |-- OrderPath.jsx
+|   |   |   |   |-- ProductsMarquee.jsx
+|   |   |   |   |-- siteLinks.js
+|   |   |   |   |-- useSectionProgress.js
+|   |   |   |   |-- useSmoothScroll.js
+|   |   |   |-- shop/
 |   |   |   |   |-- CardParts.jsx
-|   |   |   |   |-- CardSkeleton.jsx
 |   |   |   |   |-- Cards.module.css
+|   |   |   |   |-- CardSkeleton.jsx
 |   |   |   |   |-- CheckoutDrawer.jsx
 |   |   |   |   |-- ColorSheet.jsx
 |   |   |   |   |-- FeaturedCard.jsx
 |   |   |   |   |-- ImagePreview.jsx
 |   |   |   |   |-- ProductCard.jsx
+|   |   |   |   |-- ProductGallery.jsx
 |   |   |   |   |-- ProductRow.jsx
+|   |   |   |   |-- ReadMore.jsx
+|   |   |   |   |-- SaleTimer.jsx
 |   |   |   |   |-- ShopCard.jsx
 |   |   |   |   |-- useProductCardActions.js
-|   |   |   |   \-- useSheet.js
-|   |   |   |-- structure
+|   |   |   |   |-- useSheet.js
+|   |   |   |-- structure/
 |   |   |   |   |-- Footer.jsx
-|   |   |   |   \-- Header.jsx
-|   |   |   \-- user
-|   |   |       |-- profile
-|   |   |       |   |-- ProfileDrawer.jsx
-|   |   |       |   \-- profileMeta.js
-|   |   |       |-- SidePanel.jsx
-|   |   |       \-- UserProfileCard.jsx
-|   |   |-- context
-|   |   |   |-- ThemeContext.jsx
+|   |   |   |   |-- Header.jsx
+|   |   |   |-- user/
+|   |   |   |   |-- CustomerFields.jsx
+|   |   |   |   |-- profile/
+|   |   |   |   |   |-- ProfileDrawer.jsx
+|   |   |   |   |   |-- profileMeta.js
+|   |   |   |   |-- SidePanel.jsx
+|   |   |   |   |-- UserProfileCard.jsx
+|   |   |-- context/
 |   |   |   |-- themeContext.js
-|   |   |   \-- useTheme.js
-|   |   |-- data
-|   |   |   \-- shop.js
-|   |   |-- layouts
+|   |   |   |-- ThemeContext.jsx
+|   |   |   |-- useTheme.js
+|   |   |-- data/
+|   |   |   |-- shop.js
+|   |   |-- index.css
+|   |   |-- layouts/
 |   |   |   |-- AccountLayout.jsx
 |   |   |   |-- DocumentTitle.jsx
-|   |   |   \-- SiteLayout.jsx
-|   |   |-- lib
-|   |   |   |-- appwrite
+|   |   |   |-- SiteLayout.jsx
+|   |   |-- lib/
+|   |   |   |-- appwrite/
 |   |   |   |   |-- accountExtras.js
 |   |   |   |   |-- AppwriteClient.js
 |   |   |   |   |-- order.js
 |   |   |   |   |-- product.js
 |   |   |   |   |-- sale.js
 |   |   |   |   |-- TableService.js
-|   |   |   |   \-- user.js
-|   |   |   \-- local
-|   |   |       \-- LocalStore.js
-|   |   |-- pages
-|   |   |   |-- shop
+|   |   |   |   |-- user.js
+|   |   |   |-- local/
+|   |   |   |   |-- LocalStore.js
+|   |   |   |   |-- settingsStore.js
+|   |   |-- main.jsx
+|   |   |-- pages/
+|   |   |   |-- shop/
 |   |   |   |   |-- AllProducts.jsx
 |   |   |   |   |-- AllProducts.module.css
-|   |   |   |   \-- Products.jsx
-|   |   |   |-- static
+|   |   |   |   |-- Products.jsx
+|   |   |   |-- static/
 |   |   |   |   |-- Components.jsx
 |   |   |   |   |-- Contact.jsx
 |   |   |   |   |-- Disclaimer.jsx
@@ -111,81 +141,71 @@ generated build output, and Git metadata are excluded.
 |   |   |   |   |-- Privacy.jsx
 |   |   |   |   |-- sectionId.js
 |   |   |   |   |-- StaticPage.jsx
-|   |   |   |   \-- TermsAndConditions.jsx
-|   |   |   \-- user
-|   |   |       |-- Cart.jsx
-|   |   |       |-- Profile.jsx
-|   |   |       |-- Settings.jsx
-|   |   |       \-- Wishlist.jsx
-|   |   |-- router
+|   |   |   |   |-- TermsAndConditions.jsx
+|   |   |   |-- user/
+|   |   |   |   |-- Cart.jsx
+|   |   |   |   |-- Profile.jsx
+|   |   |   |   |-- Settings.jsx
+|   |   |-- router/
 |   |   |   |-- path.js
-|   |   |   \-- useProfileSync.js
-|   |   |-- store
-|   |   |   |-- features
+|   |   |   |-- useProfileSync.js
+|   |   |-- store/
+|   |   |   |-- features/
 |   |   |   |   |-- cartSlice.js
 |   |   |   |   |-- ordersSlice.js
 |   |   |   |   |-- productsSlice.js
-|   |   |   |   \-- userSlice.js
-|   |   |   \-- store.js
-|   |   |-- ui
-|   |   |   |-- art
-|   |   |   |   \-- images
-|   |   |   |       |-- ArtFrame.jsx
-|   |   |   |       |-- ContactArt.jsx
-|   |   |   |       |-- Disclaimer.jsx
-|   |   |   |       |-- ErrorArt.jsx
-|   |   |   |       |-- FaqArt.jsx
-|   |   |   |       |-- NoResultsArt.jsx
-|   |   |   |       |-- PrivacyArt.jsx
-|   |   |   |       |-- ProductsArt.jsx
-|   |   |   |       |-- ProfileArt.jsx
-|   |   |   |       \-- TermsArt.jsx
-|   |   |   \-- custom
-|   |   |       |-- buttons
-|   |   |       |   |-- ActionButton.jsx
-|   |   |       |   |-- DualCombination.jsx
-|   |   |       |   |-- RoundedWithIcon.jsx
-|   |   |       |   \-- SimpleButton.jsx
-|   |   |       |-- controls
-|   |   |       |   \-- ThemeToggle.jsx
-|   |   |       |-- Icons
-|   |   |       |   \-- Icons.jsx
-|   |   |       |-- inputs
-|   |   |       |   |-- DatePicker.jsx
-|   |   |       |   |-- FormField.jsx
-|   |   |       |   |-- ImageUploader.jsx
-|   |   |       |   |-- inputStyles.js
-|   |   |       |   |-- SearchInput.jsx
-|   |   |       |   |-- SearchSelect.jsx
-|   |   |       |   |-- Segmented.jsx
-|   |   |       |   |-- SelectInput.jsx
-|   |   |       |   |-- SelectionGrid.jsx
-|   |   |       |   |-- SwitchField.jsx
-|   |   |       |   |-- SwitchInput.jsx
-|   |   |       |   |-- TagInput.jsx
-|   |   |       |   |-- TextInput.jsx
-|   |   |       |   |-- TimePicker.jsx
-|   |   |       |   \-- useDropdownPosition.js
-|   |   |       |-- logo
-|   |   |       |   |-- Logo.jsx
-|   |   |       |   \-- logo.svg
-|   |   |       \-- modal
-|   |   |           |-- ConfirmDialog.jsx
-|   |   |           |-- Drawer.jsx
-|   |   |           \-- Modal.jsx
-|   |   |-- App.jsx
-|   |   |-- ComingSoon.jsx
-|   |   |-- index.css
-|   |   \-- main.jsx
-|   |-- .env.sample
-|   |-- .gitignore
-|   |-- .oxlintrc.json
-|   |-- appwrite.config.json
-|   |-- index.html
-|   |-- package-lock.json
-|   |-- package.json
-|   |-- README.md
+|   |   |   |   |-- userSlice.js
+|   |   |   |-- store.js
+|   |   |-- ui/
+|   |   |   |-- art/
+|   |   |   |   |-- images/
+|   |   |   |   |   |-- ArtFrame.jsx
+|   |   |   |   |   |-- ContactArt.jsx
+|   |   |   |   |   |-- Disclaimer.jsx
+|   |   |   |   |   |-- ErrorArt.jsx
+|   |   |   |   |   |-- FaqArt.jsx
+|   |   |   |   |   |-- NoResultsArt.jsx
+|   |   |   |   |   |-- PrivacyArt.jsx
+|   |   |   |   |   |-- ProductsArt.jsx
+|   |   |   |   |   |-- ProfileArt.jsx
+|   |   |   |   |   |-- TermsArt.jsx
+|   |   |   |-- custom/
+|   |   |   |   |-- buttons/
+|   |   |   |   |   |-- ActionButton.jsx
+|   |   |   |   |   |-- DualCombination.jsx
+|   |   |   |   |   |-- RoundedWithIcon.jsx
+|   |   |   |   |   |-- SimpleButton.jsx
+|   |   |   |   |-- controls/
+|   |   |   |   |   |-- ThemeToggle.jsx
+|   |   |   |   |-- Icons/
+|   |   |   |   |   |-- Icons.jsx
+|   |   |   |   |   |-- SuccessTick.jsx
+|   |   |   |   |-- inputs/
+|   |   |   |   |   |-- DatePicker.jsx
+|   |   |   |   |   |-- FormField.jsx
+|   |   |   |   |   |-- ImageUploader.jsx
+|   |   |   |   |   |-- inputStyles.js
+|   |   |   |   |   |-- SearchInput.jsx
+|   |   |   |   |   |-- SearchSelect.jsx
+|   |   |   |   |   |-- Segmented.jsx
+|   |   |   |   |   |-- SelectInput.jsx
+|   |   |   |   |   |-- SelectionGrid.jsx
+|   |   |   |   |   |-- SwitchField.jsx
+|   |   |   |   |   |-- SwitchInput.jsx
+|   |   |   |   |   |-- TagInput.jsx
+|   |   |   |   |   |-- TextInput.jsx
+|   |   |   |   |   |-- TimePicker.jsx
+|   |   |   |   |   |-- useDropdownPosition.js
+|   |   |   |   |-- logo/
+|   |   |   |   |   |-- Logo.jsx
+|   |   |   |   |   |-- logo.svg
+|   |   |   |   |-- modal/
+|   |   |   |   |   |-- ConfirmDialog.jsx
+|   |   |   |   |   |-- Drawer.jsx
+|   |   |   |   |   |-- Modal.jsx
+|   |   |   |   |-- motion/
+|   |   |   |   |   |-- useScrollLock.js
 |   |-- vite.config.js
 |   |-- websiteFileStructure.txt
 |   |-- websiteGuide.txt
-|   \-- wrangler.jsonc
+|   |-- wrangler.jsonc

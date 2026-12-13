@@ -14,7 +14,6 @@ import TermsAndConditions from "./pages/static/TermsAndConditions";
 import Cart from "./pages/user/Cart";
 import Profile from "./pages/user/Profile";
 import Settings from "./pages/user/Settings";
-import Wishlist from "./pages/user/Wishlist";
 import paths from "./router/path";
 
 function App() {
@@ -141,14 +140,6 @@ function App() {
             element={
               <DocumentTitle title="Cart">
                 <Cart />
-              </DocumentTitle>
-            }
-          />
-          <Route
-            path={paths.wishlist}
-            element={
-              <DocumentTitle title="Wishlist">
-                <Wishlist />
               </DocumentTitle>
             }
           />

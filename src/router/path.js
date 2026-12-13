@@ -16,7 +16,6 @@ const paths = {
   profile: "/user/profile",
   settings: "/user/settings",
   cart: "/user/cart",
-  wishlist: "/user/wishlist",
   unknown: "*",
 };
 

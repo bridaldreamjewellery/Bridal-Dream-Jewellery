@@ -1,5 +1,6 @@
+import { useState } from "react";
 import FaqArt from "../../ui/art/images/FaqArt";
-import StaticPage from "./StaticPage";
+import StaticPage, { Reveal } from "./StaticPage";
 import sectionId from "./sectionId";
 import { shop } from "../../data/shop";
 
@@ -64,6 +65,40 @@ const groups = [
   },
 ];
 
+function Question({ question, answer }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left font-medium transition-colors hover:text-accent"
+      >
+        {question}
+        <span
+          aria-hidden="true"
+          className={`grid size-8 shrink-0 place-items-center rounded-full text-lg transition-[rotate,background-color] duration-300 ${
+            open ? "rotate-45 bg-accent text-on-accent" : "bg-accent-soft text-accent"
+          }`}
+        >
+          +
+        </span>
+      </button>
+      <div
+        inert={!open}
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="max-w-prose pb-4 leading-relaxed text-muted">{answer}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function FAQs() {
   return (
     <StaticPage
@@ -73,23 +108,17 @@ export default function FAQs() {
       sectionTitles={groups.map((group) => group.title)}
     >
       {groups.map((g) => (
-        <section
-          key={g.title}
-          id={sectionId(g.title)}
-          className="mt-10 scroll-mt-24"
-        >
-          <h2 className="font-heading text-2xl font-medium">{g.title}</h2>
-          <div className="mt-3 divide-y divide-thread/30 border-y border-thread/30">
-            {g.items.map(([q, a]) => (
-              <details key={q} className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
-                  {q}
-                  <span className="text-thread transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                </summary>
-                <p className="mt-3 max-w-prose leading-relaxed text-muted">{a}</p>
-              </details>
-            ))}
-          </div>
+        <section key={g.title} id={sectionId(g.title)} className="scroll-mt-24">
+          <Reveal>
+            <div className="rounded-2xl border border-border bg-surface px-5 pt-5 pb-2 sm:px-7">
+              <h2 className="text-xl font-semibold">{g.title}</h2>
+              <div className="mt-2 divide-y divide-border">
+                {g.items.map(([q, a]) => (
+                  <Question key={q} question={q} answer={a} />
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </section>
       ))}
     </StaticPage>

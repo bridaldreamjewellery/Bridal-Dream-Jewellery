@@ -1,22 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, NavLink } from "react-router";
-import "@fontsource/great-vibes";
 import ThemeToggle from "../../ui/custom/controls/ThemeToggle";
-import Logo from "../../ui/custom/logo/Logo";
+import HandwrittenLogo from "../home/HandwrittenLogo";
 import paths from "../../router/path";
-import { ShopIcon, HelpIcon, ChatIcon, DocIcon, LockIcon, InfoIcon, UserIcon, BagIcon, MenuIcon, CloseIcon } from "../../ui/custom/Icons/Icons";
+import { UserIcon, BagIcon, MenuIcon, CloseIcon } from "../../ui/custom/Icons/Icons";
 
 const pages = [
-  { label: "Shop", to: paths.allProducts, Icon: ShopIcon },
-  { label: "FAQs", to: "/p/faqs", Icon: HelpIcon },
-  { label: "Contact", to: "/p/contact", Icon: ChatIcon },
+  { label: "Shop", to: paths.allProducts },
+  { label: "FAQs", to: "/p/faqs" },
+  { label: "Contact", to: "/p/contact" },
 ];
 
 const legal = [
-  { label: "Terms", to: "/p/terms", Icon: DocIcon },
-  { label: "Privacy", to: "/p/privacy", Icon: LockIcon },
-  { label: "Disclaimer", to: "/p/disclaimer", Icon: InfoIcon, UserIcon, BagIcon, MenuIcon, CloseIcon },
+  { label: "Terms", to: "/p/terms" },
+  { label: "Privacy", to: "/p/privacy" },
+  { label: "Disclaimer", to: "/p/disclaimer" },
 ];
 
 const SLIDE_MS = 300;
@@ -26,7 +25,7 @@ const iconBtn =
 
 // The current page is underlined
 const desktopLink = ({ isActive }) =>
-  `flex items-center gap-2 border-b-2 py-1 transition-colors hover:text-text ${
+  `flex items-center border-b-2 py-1 transition-colors hover:text-text ${
     isActive ? "border-accent text-text" : "border-transparent text-muted"
   }`;
 
@@ -86,7 +85,7 @@ export default function Header() {
   }, [open]);
 
   const drawerLink = ({ isActive }) =>
-    `flex items-center gap-3 rounded-xl px-3 py-3 text-lg transition-colors hover:bg-accent-soft ${
+    `flex items-center rounded-xl px-3 py-3 text-lg transition-colors hover:bg-accent-soft ${
       isActive ? "bg-accent-soft font-medium text-text" : "text-muted"
     }`;
 
@@ -120,7 +119,7 @@ export default function Header() {
         }`}
       >
         <div className="flex h-12 flex-row-reverse items-center justify-between">
-          <Logo className="text-2xl font-semibold" />
+          <HandwrittenLogo className="h-auto w-36" />
           <button
             ref={closeRef}
             type="button"
@@ -137,7 +136,6 @@ export default function Header() {
             {[...pages, ...legal].map((l) => (
               <li key={l.to}>
                 <NavLink to={l.to} onClick={close} className={drawerLink}>
-                  <l.Icon />
                   {l.label}
                 </NavLink>
               </li>
@@ -188,15 +186,14 @@ export default function Header() {
             to={paths.home}
             onClick={close}
             aria-label="Home"
-            className="flex min-w-0 justify-center text-2xl font-semibold sm:justify-start sm:text-3xl md:text-4xl"
+            className="flex min-w-0 justify-center sm:justify-start"
           >
-            <Logo />
+            <HandwrittenLogo className="h-auto w-32 sm:w-36 md:w-40" />
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm sm:flex md:gap-9" aria-label="Main">
             {pages.map((l) => (
               <NavLink key={l.to} to={l.to} className={desktopLink}>
-                <l.Icon className="size-4" />
                 {l.label}
               </NavLink>
             ))}

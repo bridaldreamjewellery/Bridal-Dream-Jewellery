@@ -97,7 +97,10 @@ export class SaleService extends TableService {
   static bestPrice(product, sales = [], cartSubtotal = 0) {
     const unitPrice = product.price;
     const usable = sales.filter(
-      (s) => SaleService.appliesTo(s, product) && s.minOrderAmount <= cartSubtotal
+      (s) =>
+        SaleService.appliesTo(s, product) &&
+        s.minOrderAmount <= cartSubtotal &&
+        (!s.endsAt || Date.parse(s.endsAt) > Date.now()) // a cached sale may have ended a moment ago
     );
 
     // Option A: the single best non-stackable sale
@@ -121,6 +124,11 @@ export class SaleService extends TableService {
 
     const best = stacked.discount > single.discount ? stacked : single;
     const badgeSale = usable.find((s) => best.saleIds.includes(s.id));
+    // the sale that ends first decides when this price stops
+    const ends = usable
+      .filter((s) => best.saleIds.includes(s.id))
+      .map((s) => Date.parse(s.endsAt))
+      .filter(Number.isFinite);
 
     return {
       unitPrice,
@@ -128,6 +136,7 @@ export class SaleService extends TableService {
       discount: best.discount,
       saleIds: best.saleIds,
       badge: badgeSale ? badgeSale.badgeLabel || badgeSale.title : null,
+      endsAt: ends.length ? new Date(Math.min(...ends)).toISOString() : null,
     };
   }
 
@@ -138,6 +147,7 @@ export class SaleService extends TableService {
       ...product,
       finalPrice: pricing.finalPrice,
       saleBadge: pricing.badge,
+      saleEndsAt: pricing.endsAt,
       onSale: pricing.discount > 0,
     };
   }

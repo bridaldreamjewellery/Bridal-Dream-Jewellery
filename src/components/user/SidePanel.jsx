@@ -7,7 +7,6 @@ export default function SidePanel() {
       <NavLink to={paths.profile}>Profile</NavLink>
       <NavLink to={paths.settings}>Settings</NavLink>
       <NavLink to={paths.cart}>Cart</NavLink>
-      <NavLink to={paths.wishlist}>Wishlist</NavLink>
     </nav>
   );
 }

@@ -93,8 +93,7 @@ product data, emphasizing the image, featured/new-arrival state, and any sale.
 - `/p/privacy`, `/p/faqs`, `/p/contact`, `/p/disclaimer`, `/p/terms`:
   information pages
 - `/p/components`: UI component showcase
-- `/user/profile`, `/user/settings`, `/user/cart`, `/user/wishlist`: account
-  pages
+- `/user/profile`, `/user/settings`, `/user/cart`: account pages
 
 Older shop and product paths redirect to `/products`. A product detail page is
 not implemented yet.

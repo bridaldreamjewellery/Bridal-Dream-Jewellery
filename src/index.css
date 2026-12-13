@@ -110,6 +110,22 @@
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
+@keyframes hero-headline-change {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-headline-change {
+  display: inline-block;
+  animation: hero-headline-change 500ms ease-out both;
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
