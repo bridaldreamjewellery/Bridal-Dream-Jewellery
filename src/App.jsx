@@ -9,6 +9,7 @@ import Components from "./pages/static/Components";
 import Disclaimer from "./pages/static/Disclaimer";
 import FAQs from "./pages/static/FAQs";
 import Home from "./pages/static/Home";
+import NotFound from "./pages/static/NotFound";
 import Privacy from "./pages/static/Privacy";
 import TermsAndConditions from "./pages/static/TermsAndConditions";
 import Cart from "./pages/user/Cart";
@@ -116,6 +117,14 @@ function App() {
               element={<Navigate to={paths.allProducts} replace />}
             />
           ))}
+          <Route
+            path={paths.unknown}
+            element={
+              <DocumentTitle title="Page Not Found">
+                <NotFound />
+              </DocumentTitle>
+            }
+          />
         </Route>
 
         <Route element={<AccountLayout />}>
@@ -144,11 +153,6 @@ function App() {
             }
           />
         </Route>
-
-        <Route
-          path={paths.unknown}
-          element={<Navigate to={paths.settings} replace />}
-        />
       </Routes>
     </BrowserRouter>
   );

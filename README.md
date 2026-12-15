@@ -106,3 +106,20 @@ npm run build    # Create a production build in dist/
 npm run preview  # Preview the production build
 npm run lint     # Run Oxlint
 ```
+
+## Deploying to Vercel
+
+Import this repository in Vercel and keep the detected Vite settings:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Install command: `npm install`
+
+Add the public Appwrite variables from `.env.sample` to the Vercel project
+under **Settings > Environment Variables**. Configure them for Production,
+Preview, and Development as needed. Never add an Appwrite API key or other
+secret to a `BRIDAL_DREAM_*` variable because Vite exposes it to the browser.
+
+The checked-in `vercel.json` routes direct browser requests back to
+`index.html`, so React Router paths work when users refresh or open them
+directly.

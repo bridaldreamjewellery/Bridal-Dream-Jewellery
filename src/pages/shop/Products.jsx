@@ -10,7 +10,9 @@ import ReadMore from "../../components/shop/ReadMore";
 import ProductRow from "../../components/shop/ProductRow";
 import ProductCard, { ProductCardSkeleton } from "../../components/shop/ProductCard";
 import { getProductPricing, money } from "../../components/shop/useProductCardActions";
+import DocumentTitle from "../../layouts/DocumentTitle";
 import paths from "../../router/path";
+import NotFound from "../static/NotFound";
 import { addToCart, selectCartItems } from "../../store/features/cartSlice";
 import { fetchOnSale, fetchProductById, selectOnSale, selectProductDetail } from "../../store/features/productsSlice";
 
@@ -226,6 +228,13 @@ export default function Products() {
   }
 
   if (detail.status === "failed" || !product) {
+    if (detail.error === "We could not find that.") {
+      return (
+        <DocumentTitle title="Page Not Found">
+          <NotFound />
+        </DocumentTitle>
+      );
+    }
     return (
       <main className={page}>
         <Breadcrumbs items={[{ label: "Home", to: paths.home }, { label: "Shop", to: paths.allProducts }, { label: "Product" }]} />
