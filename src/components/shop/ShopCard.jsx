@@ -2,7 +2,7 @@
    Add to cart adds at once, or opens the colour sheet when the product has several colours. */
 import { useState } from "react";
 import { Link } from "react-router";
-import { Check, ImageOff, ShoppingBag } from "lucide-react";
+import { Check, Copy, ImageOff, ShoppingBag } from "lucide-react";
 import paths from "../../router/path";
 import ColorSheet from "./ColorSheet";
 import useProductCardActions, { getProductPricing, money } from "./useProductCardActions";
@@ -11,6 +11,7 @@ export default function ShopCard({ product, isDuplicate = false, featured = fals
   const { needsColor, outOfStock, atLimit, inCart, cartLabel, addProductToCart } = useProductCardActions(product);
   const [failed, setFailed] = useState(false);
   const [pickOpen, setPickOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   if (!product) return null;
 
@@ -18,6 +19,23 @@ export default function ShopCard({ product, isDuplicate = false, featured = fals
   const { finalPrice, originalPrice, hasDiscount } = getProductPricing(product);
   const Icon = inCart && !outOfStock ? Check : ShoppingBag;
   const handleAdd = () => (needsColor ? setPickOpen(true) : addProductToCart());
+  const copyLink = async () => {
+    const url = `https://bridal-dream-jewellery.vercel.app/${encodeURIComponent(product.id)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const input = document.createElement("textarea");
+      input.value = url;
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1500);
+  };
 
   return (
     <li className="min-w-0">
@@ -53,6 +71,16 @@ export default function ShopCard({ product, isDuplicate = false, featured = fals
             {product.saleBadge || "Sale"}
           </span>
         )}
+        <button
+          type="button"
+          tabIndex={isDuplicate ? -1 : undefined}
+          onClick={copyLink}
+          aria-label={copied ? "Product link copied" : `Copy link to ${product.name}`}
+          title={copied ? "Link copied" : "Copy product link"}
+          className="pointer-events-auto absolute right-3 top-3 z-30 grid size-11 place-items-center rounded-full border border-white/30 bg-surface/90 text-text shadow-sm backdrop-blur transition-colors hover:bg-surface"
+        >
+          {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+        </button>
 
         {/* frosted panel */}
         <div className="pointer-events-none absolute inset-x-2 bottom-2 z-20 rounded-xl border border-white/30 bg-surface/60 p-3 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { Link, useParams } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import CheckoutDrawer from "../../components/shop/CheckoutDrawer";
@@ -158,6 +159,7 @@ function ProductDetailSkeleton() {
 
 export default function Products() {
   const { productId } = useParams();
+  const [copied, setCopied] = useState(false);
   const dispatch = useDispatch();
   const detail = useSelector(selectProductDetail);
   const cartItems = useSelector(selectCartItems);
@@ -219,6 +221,24 @@ export default function Products() {
   const handleBuyNow = () => setCheckoutOpen(true);
   // the sale just ended: load the product again so the normal price shows
   const handleSaleEnd = () => dispatch(fetchProductById(productId));
+
+  const copyProductLink = async () => {
+    const url = `https://bridal-dream-jewellery.vercel.app/${encodeURIComponent(productId)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const input = document.createElement("textarea");
+      input.value = url;
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1500);
+  };
 
   // An aborted request (React re-runs the effect in development) is not an
   // error the visitor should see: keep showing the skeleton instead.
@@ -286,7 +306,18 @@ export default function Products() {
 
           <div ref={infoColumnRef} style={{ top: infoTop }} className="flex min-w-0 flex-col items-start gap-4 md:sticky md:self-start">
             {product.category && <p className="text-sm text-muted capitalize">{product.category}</p>}
-            <h1 className="text-3xl font-semibold sm:text-4xl">{product.name}</h1>
+            <div className="flex w-full items-start justify-between gap-3">
+              <h1 className="min-w-0 text-3xl font-semibold sm:text-4xl">{product.name}</h1>
+              <button
+                type="button"
+                onClick={copyProductLink}
+                aria-label={copied ? "Product link copied" : "Copy product link"}
+                title={copied ? "Link copied" : "Copy product link"}
+                className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-surface text-text hover:bg-accent-soft"
+              >
+                {copied ? <Check size={20} aria-hidden="true" /> : <Copy size={20} aria-hidden="true" />}
+              </button>
+            </div>
 
             {product.onSale && product.saleEndsAt && (
               <SaleTimer key={product.saleEndsAt} endsAt={product.saleEndsAt} onEnd={handleSaleEnd} />
