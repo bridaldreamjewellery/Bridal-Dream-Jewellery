@@ -3,6 +3,7 @@ import ThemeContext from "./themeContext";
 
 function getInitialTheme() {
   try {
+    if (typeof window === "undefined") return "light";
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;

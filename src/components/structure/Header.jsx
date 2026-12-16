@@ -215,7 +215,7 @@ export default function Header() {
 
       </header>
 
-      {createPortal(drawer, document.body)}
+      {typeof document !== "undefined" ? createPortal(drawer, document.body) : null}
     </>
   );
 }

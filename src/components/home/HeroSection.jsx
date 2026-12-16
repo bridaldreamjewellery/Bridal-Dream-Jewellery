@@ -34,7 +34,8 @@ const EASE_STEP = "cubic-bezier(0.65, 0, 0.35, 1)";
 const EASE_RISE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 const mod = (a, m) => ((a % m) + m) % m;
-const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 // "01_Indian_Kundan_Set_Price_3500.jpg" -> "Indian Kundan Set"
 const toProductName = (file) =>
@@ -61,7 +62,9 @@ const FILE_ITEMS = [...HERO_FILES]
 
 /* Timers pause while the tab is hidden, so nothing replays when you come back */
 function usePageVisible() {
-  const [visible, setVisible] = useState(() => document.visibilityState !== "hidden");
+  const [visible, setVisible] = useState(() =>
+    typeof document === "undefined" ? true : document.visibilityState !== "hidden"
+  );
   useEffect(() => {
     const onChange = () => setVisible(document.visibilityState !== "hidden");
     document.addEventListener("visibilitychange", onChange);

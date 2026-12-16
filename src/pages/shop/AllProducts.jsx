@@ -296,7 +296,7 @@ export default function AllProducts() {
         </button>
       </div>
 
-      {createPortal(
+      {typeof document !== "undefined" && createPortal(
         <div className={`fixed inset-0 z-40 transition-[visibility] duration-300 ${showFilters ? "visible" : "invisible"}`}>
           <div
             aria-hidden="true"
