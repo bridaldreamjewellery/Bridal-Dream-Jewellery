@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { useSelector } from "react-redux";
 import AccountLayout from "./layouts/AccountLayout";
 import DocumentTitle from "./layouts/DocumentTitle";
 import SiteLayout from "./layouts/SiteLayout";
@@ -17,9 +18,21 @@ import Profile from "./pages/user/Profile";
 import Settings from "./pages/user/Settings";
 import paths from "./router/path";
 
+function SaleAvailabilityNotice() {
+  const error = useSelector((state) => state.products.sales.error);
+  if (!error) return null;
+
+  return (
+    <p role="status" className="border-b border-border bg-accent-soft px-4 py-2 text-center text-sm text-text">
+      Discount offers may not be up to date. {error}
+    </p>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <SaleAvailabilityNotice />
       <Routes>
         <Route element={<SiteLayout />}>
           <Route

@@ -48,6 +48,12 @@ export default function ShopCard({ product, isDuplicate = false, featured = fals
           className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-offset-[-3px]"
         />
 
+        {hasDiscount && (
+          <span className="pointer-events-none absolute left-3 top-3 z-20 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-surface/90 px-3 py-1 text-xs font-medium text-text shadow-sm backdrop-blur">
+            {product.saleBadge || "Sale"}
+          </span>
+        )}
+
         {/* frosted panel */}
         <div className="pointer-events-none absolute inset-x-2 bottom-2 z-20 rounded-xl border border-white/30 bg-surface/60 p-3 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10">
           <h3 className={`truncate font-medium text-text ${featured ? "text-base sm:text-lg" : "text-sm sm:text-base"}`}>
