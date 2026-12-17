@@ -307,7 +307,14 @@ export default function Products() {
           <div ref={infoColumnRef} style={{ top: infoTop }} className="flex min-w-0 flex-col items-start gap-4 md:sticky md:self-start">
             {product.category && <p className="text-sm text-muted capitalize">{product.category}</p>}
             <div className="flex w-full items-start justify-between gap-3">
-              <h1 className="min-w-0 text-3xl font-semibold sm:text-4xl">{product.name}</h1>
+              <h1 className="flex min-w-0 items-start gap-2 text-3xl font-semibold sm:text-4xl">
+                <span className="min-w-0 break-words">{product.name}</span>
+                {!product.available && (
+                  <span className="mt-1.5 inline-flex shrink-0 items-center rounded-full border border-accent/25 bg-accent-soft px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
+                    Sold
+                  </span>
+                )}
+              </h1>
               <button
                 type="button"
                 onClick={copyProductLink}
